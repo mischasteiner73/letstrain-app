@@ -1,0 +1,381 @@
+en:
+  date:
+    formats:
+      numeric: "%d.%m.%Y"
+  navigation:
+    profile: Profile
+    sign_out: Sign out
+    menu: Menu
+    teams: Teams
+    team: Dashboard
+    team_members: Members
+    detail: Detail
+    overview: Overview
+    all: All
+    planning: Planning
+    seasons: Seasons
+    absences: Absences
+    upcoming_trainings: My trainings
+    change_requests: Requests
+    training_sessions: Trainings
+    optimization: Optimization
+    rules: Rules
+    season_plan: Plan
+  activerecord:
+    attributes:
+      team_optimization_rule:
+        level: Kind
+        weight: Weight
+        tolerance: Tolerance
+      user:
+        firstname: First name
+        lastname: Last name
+        locale: Language
+        role: Role
+      team:
+        name: Name
+      team_member:
+        firstname: First name
+        lastname: Last name
+        email: Email
+        play_percentage: Play share
+        play_mode: Enter play share as
+        play_modes:
+          percentage: Percentage
+          range: Minimum and maximum trainings
+        minimum_trainings: Minimum trainings
+        maximum_trainings: Maximum trainings
+        role: Role
+        roles:
+          user: User
+          admin: Administrator
+      season:
+        name: Name
+        starts_on: Starts on
+        ends_on: Ends on
+        absence_deadline: Absence deadline
+        state: Status
+        states:
+          locked: Locked
+          released: Released
+        send_absence_reminder_mails: Send absence reminder emails
+      absence:
+        starts_on: From
+        ends_on: To
+      training_session:
+        starts_at: Starts at
+        ends_at: Ends at
+        participants: Participants
+        repeat: Repeat
+        repeats:
+          single: Single session
+          weekly: Weekly
+          biweekly: Every two weeks
+    models:
+      team_optimization_rule: Optimization rule
+      optimization_rule: Rule
+      team: Team
+      team_member: Member
+      season: Season
+      absence: Absence
+      training_session: Training
+      change_request: Change request
+    errors:
+      models:
+        change_request:
+          attributes:
+            base:
+              not_released: The plan is not released yet.
+              already_requested: There is already a request for one of the seats.
+              started: One of the trainings has already started.
+              same_training: Both seats are in the same training.
+              same_member: You can not swap with yourself.
+              other_team: The member does not belong to the team.
+              already_in_training: A member already plays in the other training.
+            requester_seat:
+              not_assigned: is not yours
+            requested_seat:
+              not_assigned: is not assigned
+        team_optimization_rule:
+          attributes:
+            weight:
+              out_of_range: must be between %{min} and %{max}
+            level:
+              fixed: cannot be changed for this rule
+            tolerance:
+              not_supported: is not supported by this rule
+        absence:
+          attributes:
+            starts_on:
+              locked: is in a locked period, the absence deadline of the season has passed
+            ends_on:
+              on_or_after: must be on or after the start
+        training_session:
+          attributes:
+            starts_at:
+              within_season: must be within the season
+            ends_at:
+              after_start: must be after the start
+              too_long: must be at most 12 hours after the start
+        team_member:
+          attributes:
+            role:
+              owner_unchangeable: cannot be changed for the owner
+            maximum_trainings:
+              on_or_above_minimum: must not be below the minimum
+        optimization_run:
+          attributes:
+            base:
+              season_released: The plan is released and can not be calculated again.
+              already_running: A calculation is already running.
+        season:
+          attributes:
+            starts_on:
+              overlaps: overlaps with the season %{name}
+            ends_on:
+              on_or_after: must be on or after the start
+  languages:
+    de: German
+    en: English
+  devise:
+    registrations:
+      edit:
+        current_password_hint: Only needed to change the email or the password.
+        language: Language
+      signed_up: ''
+      updated: ''
+      destroyed: ''
+    sessions:
+      signed_in: ''
+      signed_out: ''
+  optimization_run:
+    queued: The calculation is waiting to start …
+    running: The plan is being calculated …
+    finished: The plan has been calculated.
+    infeasible: The plan breaks hard rules.
+    score: Score
+    failed: The calculation failed.
+    title: Optimization
+    close: Close
+    plan_changed: The plan has changed. The violations shown are outdated.
+    validate: Validate plan
+    toggle: Violations
+    pair_details: "%{partner}: %{value} (target %{min}–%{max})"
+    level_names:
+      hard: Hard rules
+      soft: Soft rules
+    levels:
+      hard: H
+      medium: M
+      soft: S
+    violations: Violations
+    constraints:
+      personUnavailable: Member is absent
+      personNotDoubleBooked: Member booked twice
+      seatsPerPerson: Trainings per member
+      playWithEverybody: Play with everybody
+      seatNotFilled: Seat not filled
+  actions:
+    cancel: Cancel
+    delete: Delete
+    edit: Edit
+    show: Show
+    save: Save
+  errors:
+    not_authorized: You are not allowed to do that.
+  team_optimization_rules:
+    levels:
+      hard: Hard
+      soft: Soft
+  optimization_rules:
+    personUnavailable:
+      name: Respect absences
+      description: Nobody who is absent is scheduled.
+    personNotDoubleBooked:
+      name: No double booking
+      description: Nobody plays in several trainings at the same time.
+    seatsPerPerson:
+      name: Number of trainings
+      description: Everybody plays between their minimum and maximum number of trainings.
+    playWithEverybody:
+      name: Play with everybody
+      description: Everybody meets everybody about equally often in the season. The tolerance sets how far the number of meetings may differ from the expected value.
+  change_requests:
+    description:
+      swap: "%{requester} wants to swap the training on %{give} for the training on %{take} with %{counterpart}"
+      handover: "%{requester} wants to hand the training on %{give} over to %{counterpart}"
+    states:
+      created: Open
+      accepted: Accepted
+      rejected: Rejected
+      obsolete: Obsolete
+      expired: Expired
+  teams:
+    index:
+      title: My teams
+      new: Create team
+    new:
+      title: Create team
+    edit:
+      title: Edit team
+    show:
+      edit: Edit team
+      upcoming_trainings: My next trainings
+      no_upcoming_trainings: You have no upcoming trainings.
+      all_trainings: Show all upcoming trainings
+      season: Season
+      no_season: There is no current or upcoming season.
+      me: Me
+    team_members:
+      play:
+        range: "%{minimum} to %{maximum} trainings"
+      table:
+        name: Name
+        status: Status
+        owner: Owner
+        joined: Joined
+        not_joined: Not joined yet
+        invite: Send invitation
+        confirm_delete: Really delete this member?
+      show:
+        overview: Overview
+      index:
+        title: Members
+        new: Add member
+      new:
+        title: Add member
+      edit:
+        title: Edit member
+    invitations:
+      create:
+        success: The invitation was sent to %{email}.
+    team_optimization_rules:
+      index:
+        title: Optimization rules
+        reset: All to default
+        confirm_reset: Reset all rules to the default?
+        reset_single: To default
+      show:
+        overview: Overview
+        description: Description
+      table:
+        rule: Rule
+        inactive: Inactive
+        select: Activate
+        deselect: Deactivate
+      edit:
+        weight_hint: "Between %{min} and %{max}"
+        tolerance_hint: Allowed deviation from the expected value, 0 is the strictest.
+    seasons:
+      table:
+        range: Period
+        confirm_delete: Really delete this season?
+      index:
+        title: Seasons
+        new: Create season
+      new:
+        title: Create season
+      edit:
+        title: Edit season
+      show:
+        release: Release
+        lock: Lock
+        confirm_release: Really release the plan? It can not be calculated again afterwards.
+        overview: Overview
+    upcoming_trainings:
+      index:
+        title: My trainings
+        swap: Swap
+        handover: Hand over
+        empty: No upcoming trainings.
+    change_requests:
+      index:
+        title: Requests
+        request: Request
+        empty: No requests.
+        accept: Accept
+        reject: Reject
+        withdraw: Withdraw
+      new:
+        title:
+          swap: Swap training
+          handover: Hand over training
+        swap_with: Swap for
+        hand_to: Hand over to
+        send: Send request
+        no_candidates: There is nobody suitable. Both members have to be free to swap or hand over.
+      create:
+        created: The request has been sent.
+      accept:
+        accepted: The request has been accepted. The trainings are swapped.
+        obsolete: The request is no longer possible.
+    absences:
+      table:
+        period: Period
+        confirm_delete: Really delete this absence?
+      index:
+        title: Absences
+        new: Add absence
+      new:
+        title: Add absence
+      edit:
+        title: Edit absence
+    plans:
+      show:
+        title: Season plan %{season}
+        generate: Generate plan
+    optimization_runs:
+      create:
+        started: The calculation has started.
+        already_running: A calculation is already running.
+    training_sessions:
+      form:
+        repeat_notice: "Attention: Trainings created with a repeat can only be edited individually after they have been created."
+      table:
+        starts_at: Starts at
+        ends_at: Ends at
+        confirm_delete: Really delete this training?
+      index:
+        title: Trainings
+        new: Create training
+      new:
+        title: Create training
+      edit:
+        title: Edit training
+  invitations:
+    accept:
+      success: Welcome to the team %{team}!
+      invalid: The invitation is invalid or was already used.
+      already_member: You are already a member of this team.
+  mailers:
+    salutation: Hello %{name}
+    season:
+      enter_absences: Enter absences
+      announcement:
+        subject: New season %{season} in the team %{team}
+        body: "The season %{season} in the team %{team} has been created. Please enter your absences by %{deadline}."
+      absence_reminder:
+        subject: Reminder, absence deadline for the season %{season}
+        body: "The absence deadline for the season %{season} is on %{deadline}. Please enter your absences in time."
+    change_request:
+      open: Open requests
+      created:
+        subject: New request for your training
+        body:
+          swap: "%{requester} would like to swap the training on %{training} with you. Please accept or reject the request."
+          handover: "%{requester} would like to hand the training on %{training} over to you. Please accept or reject the request."
+      accepted:
+        subject: Your request was accepted
+        body: "Your request for the training on %{training} was accepted."
+      rejected:
+        subject: Your request was rejected
+        body: "Your request for the training on %{training} was rejected."
+      obsolete:
+        subject: Your request is obsolete
+        body: "Your request for the training on %{training} is no longer possible because the plan has changed."
+    invitation:
+      subject: Invitation to the team %{team}
+      invited: "%{owner} invited you to the team %{team} on Let’s Train."
+      register: Sign up and accept the invitation
+      already_user_title: Already have an account?
+      accept: Accept the invitation

@@ -1,0 +1,36 @@
+%section.qa-optimization-run.shrink-0.border-l.border-lt-gray-20.bg-white{ class: "qa-optimization-run-#{run.state} lg:sticky lg:top-0 lg:h-screen lg:w-96 lg:overflow-y-auto", data: { drawer_target: 'panel' } }
+  %header.flex.h-12.items-center.justify-between.bg-lt-gray-80.px-4
+    %h2.text-lg.text-white= t('optimization_run.title')
+    %button.qa-close-drawer.text-white{ type: 'button', class: 'hover:cursor-pointer', data: { action: 'drawer#toggle' }, title: t('optimization_run.close') }
+      %i{ 'data-lucide': 'x', class: 'w-[20px]' }
+  .p-4
+    - if show_evaluation?
+      .qa-plan-changed.mb-4.flex.flex-col.gap-2{ class: ('hidden' unless run.outdated?), data: { drawer_target: 'changed' } }
+        = render CalloutComponent.new(text: t('optimization_run.plan_changed'), type: :notice)
+        = helpers.button_to helpers.team_season_optimization_runs_path(run.season.team, run.season, kind: :evaluate), class: 'qa-validate-plan' do
+          = render ActionComponent.new(action_class: 'lt-primary-action', title: t('optimization_run.validate'), icon: 'circle-check')
+    = render CalloutComponent.new(text: message, type: callout_type)
+    - if run.finished?
+      %p.mt-2.text-sm.qa-optimization-score= "#{t('optimization_run.score')}: #{run.score}"
+      .qa-optimization-counts.my-4.grid.grid-cols-3.border-t.border-lt-gray-20.pt-4
+        - counts.each do |level, amount|
+          .text-lt-gray.col-span-2{ class: "qa-count-#{level}" }= t("optimization_run.level_names.#{level}")
+          .text-right= amount
+      - if groups.any?
+        .qa-optimization-violations.border-t.border-lt-gray-20
+          - groups.each do |group|
+            %details.qa-optimization-violation.border-b.border-lt-gray-20
+              %summary.cursor-pointer.px-1.py-2.text-sm{ class: 'hover:bg-lt-gray-05' }
+                .inline-flex.w-full.justify-between.gap-x-2{ class: 'max-w-[calc(100%-1.2rem)]' }
+                  %span= "#{group[:label]} (#{group[:violations].size})"
+                  %span.shrink-0.font-bold.text-lt-red= "#{level_letter(group[:level])} #{group[:score]}"
+              - if with_details?(group)
+                %table.my-2.w-full.text-sm
+                  %tbody
+                    - group[:violations].each do |violation|
+                      %tr.qa-violation.border-b.border-lt-gray-20
+                        %td.px-2.py-1= session_date(violation)
+                        %td.px-2.py-1= member_name(violation)
+                        %td.qa-violation-details.px-2.py-1.text-right= detail_text(violation)
+    - if run.failed? && run.error.present?
+      %pre.mt-2.whitespace-pre-wrap.text-xs= run.error.truncate(500)

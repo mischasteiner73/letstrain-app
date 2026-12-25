@@ -1,0 +1,16 @@
+= render ContentComponent.new(title: t('.sign_up'), page_icon: 'user-plus', layout: :small) do
+  = simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { data: { turbo: false } }) do |f|
+    = f.error_notification
+    = render FormGroupWrapperComponent.new do
+      = f.hidden_field :locale, value: I18n.locale
+      = hidden_field_tag :invitation_token, params[:invitation_token] if params[:invitation_token].present?
+      = f.input :firstname, required: true, autofocus: true
+      = f.input :lastname, required: true
+      .sm:col-span-2
+        = f.input :email, required: true, input_html: { value: resource.email.presence || params.dig(:user, :email) }
+      = f.input :password, required: true
+      = f.input :password_confirmation, required: true
+    = render DeviseActionsComponent.new do |component|
+      - component.with_form_button do
+        = button_tag(type: :submit, class: 'h-fit') do
+          = render ActionComponent.new(action_class: 'lt-primary-action', title: t('.sign_up'), icon: 'user-plus')

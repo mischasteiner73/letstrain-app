@@ -1,0 +1,13 @@
+.qa-card.h-fit.rounded.border.border-solid.border-lt-gray-20.bg-lt-white{ class: additional_classes }
+  - if title.present?
+    .flex.items-center.gap-x-2.border-b.border-b-solid.border-b-lt-gray-20
+      %h3.qa-card-title.lt-h3.rounded-tl.border-l-8.border-l-lt-clay.py-2.pl-2= title
+
+  - if sections?
+    .divide-y.divide-solid.divide-lt-gray-20
+      - sections.each do |section|
+        .p-3
+          = section
+  - else
+    .p-3
+      = content

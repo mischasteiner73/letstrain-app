@@ -1,0 +1,31 @@
+DEFAULTS: &DEFAULTS
+  # the password is: password123
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password123') %>
+  locale: de
+  role: user
+
+anna:
+  <<: *DEFAULTS
+  email: anna@example.com
+  firstname: Anna
+  lastname: Meier
+
+boris:
+  <<: *DEFAULTS
+  email: boris@example.com
+  firstname: Boris
+  lastname: Keller
+  locale: en
+  role: admin
+
+carla:
+  <<: *DEFAULTS
+  email: carla@example.com
+  firstname: Carla
+  lastname: Weber
+
+dora:
+  <<: *DEFAULTS
+  email: dora@example.com
+  firstname: Dora
+  lastname: Frei

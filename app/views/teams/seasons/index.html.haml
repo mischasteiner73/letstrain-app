@@ -1,0 +1,7 @@
+= render ContentComponent.new(title: t('.title'), page_icon: 'calendar-range') do |component|
+  - if policy(@team).update?
+    - component.with_actions_section do |menu|
+      - menu.with_action do
+        = link_to new_team_season_path(@team), class: 'qa-new-season' do
+          = render ActionComponent.new(action_class: 'lt-primary-action', title: t('.new'), icon: 'plus')
+  = render Teams::Seasons::TableComponent.new(team: @team, seasons: @seasons, current_user:)

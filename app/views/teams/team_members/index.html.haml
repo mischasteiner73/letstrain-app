@@ -1,0 +1,7 @@
+= render ContentComponent.new(title: t('.title'), page_icon: 'contact') do |component|
+  - if policy(@team).update?
+    - component.with_actions_section do |menu|
+      - menu.with_action do
+        = link_to new_team_team_member_path(@team), class: 'qa-new-team-member' do
+          = render ActionComponent.new(action_class: 'lt-primary-action', title: t('.new'), icon: 'plus')
+  = render Teams::TeamMembers::TableComponent.new(team: @team, team_members: @team_members, current_user:)

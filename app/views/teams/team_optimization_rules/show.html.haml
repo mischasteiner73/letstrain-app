@@ -1,0 +1,18 @@
+- rule = @team_optimization_rule.optimization_rule
+= render ContentComponent.new(title: t("optimization_rules.#{rule.name_id}.name"), page_icon: 'sliders-horizontal') do |component|
+  - if policy(@team_optimization_rule).update?
+    - component.with_actions_section do |menu|
+      - menu.with_action do
+        = link_to edit_team_team_optimization_rule_path(@team, @team_optimization_rule), class: 'qa-edit-rule' do
+          = render ActionComponent.new(action_class: 'lt-secondary-action', title: t('actions.edit'), icon: 'pencil')
+      - menu.with_action do
+        = button_to reset_team_team_optimization_rule_path(@team, @team_optimization_rule), method: :patch, class: 'qa-reset-rule' do
+          = render ActionComponent.new(action_class: 'lt-secondary-action', title: t('teams.team_optimization_rules.index.reset_single'), icon: 'rotate-ccw')
+  .mb-8{ class: 'sm:w-2/3' }
+    = render CardComponent.new(title: t('.overview')) do
+      = render FactListComponent.new do |facts|
+        - facts.with_fact(label: t('.description'), value: t("optimization_rules.#{rule.name_id}.description"), additional_classes: 'qa-rule-description')
+        - facts.with_fact(label: TeamOptimizationRule.human_attribute_name(:level), value: t("team_optimization_rules.levels.#{@team_optimization_rule.level}"), additional_classes: 'qa-rule-level')
+        - facts.with_fact(label: TeamOptimizationRule.human_attribute_name(:weight), value: @team_optimization_rule.weight, additional_classes: 'qa-rule-weight')
+        - if rule.tolerance?
+          - facts.with_fact(label: TeamOptimizationRule.human_attribute_name(:tolerance), value: @team_optimization_rule.tolerance, additional_classes: 'qa-rule-tolerance')

@@ -1,0 +1,24 @@
+tennis_club_person_unavailable:
+  team: tennis_club
+  optimization_rule: person_unavailable
+  level: hard
+  weight: 1
+
+tennis_club_person_not_double_booked:
+  team: tennis_club
+  optimization_rule: person_not_double_booked
+  level: hard
+  weight: 1
+
+tennis_club_seats_per_person:
+  team: tennis_club
+  optimization_rule: seats_per_person
+  level: soft
+  weight: 100
+
+tennis_club_play_with_everybody:
+  team: tennis_club
+  optimization_rule: play_with_everybody
+  level: soft
+  weight: 1
+  tolerance: 1

@@ -1,0 +1,6 @@
+= render ContentComponent.new(title: t('.title'), page_icon: 'users') do |component|
+  - component.with_actions_section do |menu|
+    - menu.with_action do
+      = link_to new_team_path, class: 'qa-new-team' do
+        = render ActionComponent.new(action_class: 'lt-primary-action', title: t('.new'), icon: 'plus')
+  = render Teams::TableComponent.new(teams: @teams)

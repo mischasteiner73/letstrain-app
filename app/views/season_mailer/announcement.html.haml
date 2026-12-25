@@ -1,0 +1,3 @@
+%p= t('mailers.salutation', name: @team_member.decorate.full_name)
+%p= t('mailers.season.announcement.body', team: @season.team.name, season: @season.name, deadline: l(@season.absence_deadline, format: :numeric))
+%p= link_to t('mailers.season.enter_absences'), @absences_url

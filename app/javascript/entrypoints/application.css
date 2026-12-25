@@ -1,0 +1,232 @@
+@import "@fontsource/roboto-condensed/400.css" layer(base);
+@import "@fontsource/roboto-condensed/700.css" layer(base);
+@import "@fontsource/roboto-slab/700.css" layer(base);
+@import "@fontsource/roboto-slab/800.css" layer(base);
+
+@import "tailwindcss";
+@import "tom-select/dist/css/tom-select.min.css" layer(base);
+
+@source "../../views";
+@source "../../components";
+@source "../../helpers";
+@source "../../../config/initializers/simple_form.rb";
+@source inline("sm:col-span-2");
+
+@theme {
+  --color-lt-white: #fff;
+  --color-lt-black: #111;
+
+  /* Clay: primary */
+  --color-lt-clay-05: #fbefea;
+  --color-lt-clay-20: #f3d9cf;
+  --color-lt-clay-40: #e5a98f;
+  --color-lt-clay-60: #d97d56;
+  --color-lt-clay: #c2562f;
+  --color-lt-clay-dark: #9a3f1f;
+
+  /* Court green: secondary */
+  --color-lt-green-05: #eaf4f1;
+  --color-lt-green-20: #d3e8e1;
+  --color-lt-green-50: #6fb09f;
+  --color-lt-green: #1f6f5c;
+  --color-lt-green-dark: #144d40;
+
+  /* Ball yellow: highlight */
+  --color-lt-ball-20: #f5f7b8;
+  --color-lt-ball: #d9e021;
+
+  /* Neutrals */
+  --color-lt-gray-05: #f6f7f8;
+  --color-lt-gray-10: #eeeff0;
+  --color-lt-gray-20: #d5d8dc;
+  --color-lt-gray-40: #bababa;
+  --color-lt-gray-60: #9ba0a9;
+  --color-lt-gray-80: #333;
+  --color-lt-gray: #4a5560;
+
+  --color-lt-red-05: #fbe4e4;
+  --color-lt-red: #d32f2f;
+  --color-lt-red-dark: #a82020;
+
+  --font-roboto-slab: "Roboto Slab", sans-serif;
+  --font-sans: "Roboto Condensed", sans-serif;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility grid-cols-table-auto-2 {
+  grid-template-columns: auto min-content;
+}
+
+@utility grid-cols-table-auto-3 {
+  grid-template-columns: repeat(2, auto) min-content;
+}
+
+@utility grid-cols-table-auto-4 {
+  grid-template-columns: repeat(3, auto) min-content;
+}
+
+@utility grid-cols-table-auto-5 {
+  grid-template-columns: repeat(4, auto) min-content;
+}
+
+@utility grid-cols-table-auto-6 {
+  grid-template-columns: repeat(5, auto) min-content;
+}
+
+@utility grid-cols-table-fixed-2 {
+  grid-template-columns: 1fr 42px;
+}
+
+@utility grid-cols-table-fixed-3 {
+  grid-template-columns: repeat(2, 1fr) 42px;
+}
+
+@utility grid-cols-table-fixed-4 {
+  grid-template-columns: repeat(3, 1fr) 42px;
+}
+
+@utility grid-cols-table-fixed-5 {
+  grid-template-columns: repeat(4, 1fr) 42px;
+}
+
+@utility grid-cols-table-fixed-6 {
+  grid-template-columns: repeat(5, 1fr) 42px;
+}
+
+@layer components {
+  .lt-h1 {
+    @apply font-roboto-slab text-3xl font-extrabold text-lt-green-dark;
+  }
+  .lt-h2 {
+    @apply font-roboto-slab text-2xl font-bold text-lt-green-dark;
+  }
+  .lt-h3 {
+    @apply font-roboto-slab text-xl font-bold text-lt-green-dark;
+  }
+  .lt-h4 {
+    @apply font-roboto-slab text-lg font-bold text-lt-gray;
+  }
+  .lt-link {
+    @apply text-lt-clay hover:text-lt-clay-dark hover:underline;
+  }
+  .lt-btn {
+    @apply inline-flex cursor-pointer items-center gap-2 rounded-sm bg-lt-clay px-4 py-2 font-bold text-lt-white hover:bg-lt-clay-dark;
+  }
+  .lt-btn-secondary {
+    @apply inline-flex cursor-pointer items-center gap-2 rounded-sm border border-lt-green bg-lt-white px-4 py-2 font-bold text-lt-green hover:bg-lt-green-05;
+  }
+  .lt-card {
+    @apply rounded-sm bg-lt-white p-4 shadow-sm;
+  }
+}
+
+@layer components {
+  .lt-content {
+    @apply h-full w-fit grow sm:w-full;
+  }
+  .lt-first-level-navigation-active {
+    @apply text-lt-ball underline decoration-lt-ball decoration-2 underline-offset-4 hover:text-lt-white hover:decoration-lt-white;
+  }
+  .lt-first-level-navigation-inactive {
+    @apply text-lt-white hover:text-lt-ball hover:underline hover:decoration-lt-ball hover:decoration-2 hover:underline-offset-4;
+  }
+  .lt-second-level-navigation-active {
+    @apply text-lt-gray-80 underline decoration-lt-clay decoration-4 underline-offset-2;
+  }
+  .lt-second-level-navigation-inactive {
+    @apply text-lt-gray hover:text-lt-gray-80 hover:underline hover:decoration-lt-clay hover:decoration-4 hover:underline-offset-2;
+  }
+  .lt-third-level-navigation-base {
+    @apply rounded-t-lg border-x border-t border-lt-gray-20 bg-lt-white px-3 py-2 text-base text-nowrap text-lt-gray hover:text-lt-gray-80 hover:underline hover:decoration-lt-clay hover:decoration-4 hover:underline-offset-2;
+  }
+  .lt-third-level-navigation-active {
+    @apply relative z-10 -mb-px font-bold text-lt-gray-80! underline decoration-lt-clay decoration-4 underline-offset-2;
+  }
+  .lt-content-width {
+    @apply max-w-300;
+  }
+  .lt-min-content-width {
+    @apply sm:min-w-300;
+  }
+  .lt-top-bar {
+    @apply grid items-center gap-4 px-4 py-3;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .lt-small-content-width {
+    @apply max-w-200;
+  }
+  .lt-primary-action {
+    @apply bg-lt-clay font-bold text-lt-white hover:cursor-pointer hover:bg-lt-clay-dark;
+  }
+  .lt-primary-action:disabled {
+    @apply bg-lt-gray-60 hover:cursor-default;
+  }
+  .lt-secondary-action {
+    @apply bg-lt-green font-bold text-lt-white hover:cursor-pointer hover:bg-lt-green-dark;
+  }
+  .lt-small-button {
+    @apply inline-flex w-fit items-center gap-x-2 rounded px-3 py-1 text-sm;
+  }
+  .lt-badge {
+    @apply inline-flex w-fit items-center rounded-full px-2.5 py-0.5 text-sm font-bold;
+  }
+  .lt-badge-green {
+    @apply bg-lt-green-20 text-lt-green-dark;
+  }
+  .lt-badge-red {
+    @apply bg-lt-red-05 text-lt-red-dark;
+  }
+  .lt-badge-gray {
+    @apply bg-lt-gray-10 text-lt-gray;
+  }
+  .lt-badge-clay {
+    @apply bg-lt-clay-20 text-lt-clay-dark;
+  }
+  .lt-cancel-action {
+    @apply bg-lt-gray-60 font-bold text-lt-white hover:cursor-pointer hover:bg-lt-gray;
+  }
+  .lt-danger-action {
+    @apply bg-lt-red font-bold text-lt-white hover:cursor-pointer hover:bg-lt-red-dark;
+  }
+  .lt-form-error-notification {
+    @apply mb-4 rounded-md border border-lt-red bg-lt-red-05 px-4 py-3 text-sm text-lt-red;
+  }
+  .lt-plan-name-cell {
+    @apply sticky left-0 z-10 border-b border-lt-gray-10 bg-lt-white py-1 pr-3 pl-2;
+  }
+  .lt-form-wrapper {
+    @apply w-full sm:w-2/3;
+  }
+  .lt-form-group-wrapper {
+    @apply grid grid-cols-1 gap-x-9 gap-y-3 md:grid-cols-2;
+  }
+  .lt-form-field {
+    @apply w-full rounded-sm border border-lt-gray-20 bg-lt-white px-2 py-1 text-base;
+  }
+  .ts-wrapper.lt-form-field {
+    @apply border-0 p-0;
+  }
+  .lt-form-field:disabled {
+    @apply bg-lt-gray-20;
+  }
+  .lt-form-field-wrapper {
+    @apply flex flex-col gap-y-1;
+
+    .error {
+      @apply text-xs text-lt-red;
+    }
+
+    &:has(.error) .lt-form-field {
+      @apply border-lt-red;
+    }
+  }
+  .lt-form-label {
+    @apply text-sm text-lt-gray;
+  }
+}

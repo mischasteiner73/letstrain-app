@@ -1,0 +1,41 @@
+# frozen_string_literal: true
+
+module Navigation
+  class Component < ViewComponent::Base
+    def initialize(tree:, current_user: nil, notice: nil, alert: nil)
+      super()
+      @current_user = current_user
+      @tree = tree
+      @notice = notice
+      @alert = alert
+    end
+
+    private
+
+    attr_reader :tree, :current_user, :notice, :alert
+
+    def top_level_items
+      tree.accessible_children
+    end
+
+    def second_level_items
+      @second_level_items ||= tree.active_child&.accessible_children || []
+    end
+
+    def third_level_items
+      @third_level_items ||= tree.active_child&.active_child&.accessible_children || []
+    end
+
+    def first_level_class(item)
+      item.active? ? 'lt-first-level-navigation-active' : 'lt-first-level-navigation-inactive'
+    end
+
+    def second_level_class(item)
+      item.active? ? 'lt-second-level-navigation-active' : 'lt-second-level-navigation-inactive'
+    end
+
+    def third_level_class(item)
+      class_names('lt-third-level-navigation-base', 'lt-third-level-navigation-active qa-active': item.active?)
+    end
+  end
+end

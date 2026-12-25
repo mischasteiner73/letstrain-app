@@ -1,0 +1,3 @@
+%p= t('mailers.salutation', name: @recipient.decorate.full_name)
+%p= t("mailers.change_request.created.body.#{@change_request.swap? ? 'swap' : 'handover'}", requester: @change_request.requester.decorate.full_name, training: @change_request.requester_seat.training_session.decorate.display_starts_at)
+%p= link_to t('mailers.change_request.open'), @url

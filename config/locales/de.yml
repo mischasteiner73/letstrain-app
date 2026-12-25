@@ -1,0 +1,384 @@
+de:
+  date:
+    formats:
+      numeric: "%d.%m.%Y"
+  navigation:
+    profile: Profil
+    sign_out: Abmelden
+    menu: Menü
+    teams: Teams
+    team: Dashboard
+    team_members: Mitglieder
+    detail: Detail
+    overview: Übersicht
+    all: Alle
+    planning: Planung
+    seasons: Saisons
+    absences: Abwesenheiten
+    upcoming_trainings: Meine Trainings
+    change_requests: Anfragen
+    training_sessions: Trainings
+    optimization: Optimierung
+    rules: Regeln
+    season_plan: Plan
+  activerecord:
+    attributes:
+      team_optimization_rule:
+        level: Art
+        weight: Gewicht
+        tolerance: Toleranz
+      user:
+        firstname: Vorname
+        lastname: Nachname
+        locale: Sprache
+        role: Rolle
+      team:
+        name: Name
+      team_member:
+        firstname: Vorname
+        lastname: Nachname
+        email: E-Mail
+        play_percentage: Spielanteil
+        play_mode: Spielanteil angeben als
+        play_modes:
+          percentage: Prozent
+          range: Minimum und Maximum Trainings
+        minimum_trainings: Mindestanzahl Trainings
+        maximum_trainings: Höchstanzahl Trainings
+        role: Berechtigung
+        roles:
+          user: Benutzer
+          admin: Administrator
+      season:
+        name: Name
+        starts_on: Beginn
+        ends_on: Ende
+        absence_deadline: Meldeschluss Abwesenheiten
+        state: Status
+        states:
+          locked: Gesperrt
+          released: Für alle freigegeben
+        send_absence_reminder_mails: Erinnerungs-E-Mails zu Abwesenheiten senden
+      absence:
+        starts_on: Von
+        ends_on: Bis
+      training_session:
+        starts_at: Beginn
+        ends_at: Ende
+        participants: Teilnehmer
+        repeat: Wiederholung
+        repeats:
+          single: Einzeltermin
+          weekly: Wöchentlich
+          biweekly: Alle zwei Wochen
+    models:
+      team_optimization_rule: Optimierungsregel
+      optimization_rule: Regel
+      team: Team
+      team_member: Mitglied
+      season: Saison
+      absence: Abwesenheit
+      training_session: Training
+      change_request: Tauschanfrage
+    errors:
+      models:
+        change_request:
+          attributes:
+            base:
+              not_released: Der Plan ist noch nicht freigegeben.
+              already_requested: Für einen der Plätze läuft bereits eine Anfrage.
+              started: Eines der Trainings hat schon begonnen.
+              same_training: Beide Plätze sind im selben Training.
+              same_member: Du kannst nicht mit dir selbst tauschen.
+              other_team: Das Mitglied gehört nicht zum Team.
+              already_in_training: Ein Mitglied spielt bereits im anderen Training.
+            requester_seat:
+              not_assigned: gehört dir nicht
+            requested_seat:
+              not_assigned: ist nicht vergeben
+        team_optimization_rule:
+          attributes:
+            weight:
+              out_of_range: muss zwischen %{min} und %{max} liegen
+            level:
+              fixed: kann bei dieser Regel nicht geändert werden
+            tolerance:
+              not_supported: wird von dieser Regel nicht unterstützt
+        absence:
+          attributes:
+            starts_on:
+              locked: liegt in einem gesperrten Zeitraum, der Meldeschluss der Saison ist vorbei
+            ends_on:
+              on_or_after: muss am oder nach dem Beginn liegen
+        training_session:
+          attributes:
+            starts_at:
+              within_season: muss innerhalb der Saison liegen
+            ends_at:
+              after_start: muss nach dem Beginn liegen
+              too_long: darf höchstens 12 Stunden nach dem Beginn liegen
+        team_member:
+          attributes:
+            role:
+              owner_unchangeable: darf beim Eigentümer nicht geändert werden
+            maximum_trainings:
+              on_or_above_minimum: darf nicht kleiner als die Mindestanzahl sein
+        optimization_run:
+          attributes:
+            base:
+              season_released: Der Plan ist freigegeben und kann nicht neu berechnet werden.
+              already_running: Es läuft bereits eine Berechnung.
+        season:
+          attributes:
+            starts_on:
+              overlaps: überschneidet sich mit der Saison %{name}
+            ends_on:
+              on_or_after: muss am oder nach dem Beginn liegen
+  simple_form:
+    error_notification:
+      default_message: Deine Eingabe konnte nicht gespeichert werden. Bitte überprüfe die markierten Felder.
+  languages:
+    de: Deutsch
+    en: Englisch
+  devise:
+    registrations:
+      edit:
+        current_password_hint: Nur nötig, um die E-Mail oder das Passwort zu ändern.
+        language: Sprache
+      signed_up: ''
+      updated: ''
+      destroyed: ''
+    sessions:
+      signed_in: ''
+      signed_out: ''
+  optimization_run:
+    queued: Die Berechnung wartet auf den Start …
+    running: Der Plan wird berechnet …
+    finished: Der Plan wurde berechnet.
+    infeasible: Der Plan verletzt harte Regeln.
+    score: Bewertung
+    failed: Die Berechnung ist fehlgeschlagen.
+    title: Optimierung
+    close: Schliessen
+    plan_changed: Der Plan wurde geändert. Die Regelverletzungen sind nicht mehr aktuell.
+    validate: Plan prüfen
+    toggle: Regelverletzungen
+    pair_details: "%{partner}: %{value} (Soll %{min}–%{max})"
+    level_names:
+      hard: Harte Regeln
+      soft: Weiche Regeln
+    levels:
+      hard: H
+      medium: M
+      soft: S
+    violations: Verstösse
+    constraints:
+      personUnavailable: Mitglied ist abwesend
+      personNotDoubleBooked: Mitglied doppelt eingeplant
+      seatsPerPerson: Trainings pro Mitglied
+      playWithEverybody: Mit allen spielen
+      seatNotFilled: Platz nicht besetzt
+  actions:
+    cancel: Abbrechen
+    delete: Löschen
+    edit: Bearbeiten
+    show: Anzeigen
+    save: Speichern
+  errors:
+    not_authorized: Dazu fehlt dir die Berechtigung.
+  team_optimization_rules:
+    levels:
+      hard: Hart
+      soft: Weich
+  optimization_rules:
+    personUnavailable:
+      name: Abwesenheiten beachten
+      description: Wer abwesend ist, wird nicht eingeteilt.
+    personNotDoubleBooked:
+      name: Keine Doppelbelegung
+      description: Niemand spielt zur gleichen Zeit in mehreren Trainings.
+    seatsPerPerson:
+      name: Anzahl Trainings
+      description: Jede Person spielt zwischen ihrer Mindest- und Höchstanzahl Trainings.
+    playWithEverybody:
+      name: Mit allen spielen
+      description: Alle treffen sich in der Saison etwa gleich oft. Die Toleranz bestimmt, wie stark die Anzahl Begegnungen vom Erwartungswert abweichen darf.
+  change_requests:
+    description:
+      swap: "%{requester} möchte das Training am %{give} gegen das Training am %{take} mit %{counterpart} tauschen"
+      handover: "%{requester} möchte das Training am %{give} an %{counterpart} abgeben"
+    states:
+      created: Offen
+      accepted: Angenommen
+      rejected: Abgelehnt
+      obsolete: Hinfällig
+      expired: Abgelaufen
+  teams:
+    index:
+      title: Meine Teams
+      new: Team erstellen
+    new:
+      title: Team erstellen
+    edit:
+      title: Team bearbeiten
+    show:
+      edit: Team bearbeiten
+      upcoming_trainings: Meine nächsten Trainings
+      no_upcoming_trainings: Du hast keine anstehenden Trainings.
+      all_trainings: Alle zukünftigen Trainings anzeigen
+      season: Saison
+      no_season: Es gibt keine laufende oder kommende Saison.
+      me: Ich
+    team_members:
+      play:
+        range: "%{minimum} bis %{maximum} Trainings"
+      table:
+        name: Name
+        status: Status
+        owner: Besitzer
+        joined: Beigetreten
+        not_joined: Noch nicht beigetreten
+        invite: Einladung senden
+        confirm_delete: Mitglied wirklich löschen?
+      show:
+        overview: Übersicht
+      index:
+        title: Mitglieder
+        new: Mitglied hinzufügen
+      new:
+        title: Mitglied hinzufügen
+      edit:
+        title: Mitglied bearbeiten
+    invitations:
+      create:
+        success: Die Einladung wurde an %{email} gesendet.
+    team_optimization_rules:
+      index:
+        title: Optimierungsregeln
+        reset: Alle auf Standard
+        confirm_reset: Alle Regeln auf den Standard zurücksetzen?
+        reset_single: Auf Standard
+      show:
+        overview: Übersicht
+        description: Beschreibung
+      table:
+        rule: Regel
+        inactive: Inaktiv
+        select: Aktivieren
+        deselect: Deaktivieren
+      edit:
+        weight_hint: "Zwischen %{min} und %{max}"
+        tolerance_hint: Erlaubte Abweichung vom Erwartungswert, 0 ist am strengsten.
+    seasons:
+      table:
+        range: Zeitraum
+        confirm_delete: Saison wirklich löschen?
+      index:
+        title: Saisons
+        new: Saison erstellen
+      new:
+        title: Saison erstellen
+      edit:
+        title: Saison bearbeiten
+      show:
+        release: Für alle freigeben
+        lock: Sperren
+        confirm_release: Plan wirklich für alle freigeben? Danach kann er nicht mehr neu berechnet werden.
+        overview: Übersicht
+    upcoming_trainings:
+      index:
+        title: Meine Trainings
+        swap: Tauschen
+        handover: Abgeben
+        empty: Keine zukünftigen Trainings.
+    change_requests:
+      index:
+        title: Anfragen
+        request: Anfrage
+        empty: Keine Anfragen.
+        accept: Annehmen
+        reject: Ablehnen
+        withdraw: Zurückziehen
+      new:
+        title:
+          swap: Training tauschen
+          handover: Training abgeben
+        swap_with: Tauschen gegen
+        hand_to: Abgeben an
+        send: Anfrage senden
+        no_candidates: Es gibt keine passenden Partner. Beim Tauschen und Abgeben müssen beide frei sein.
+      create:
+        created: Die Anfrage wurde gesendet.
+      accept:
+        accepted: Die Anfrage wurde angenommen. Die Trainings sind getauscht.
+        obsolete: Die Anfrage ist nicht mehr möglich.
+    absences:
+      table:
+        period: Zeitraum
+        confirm_delete: Abwesenheit wirklich löschen?
+      index:
+        title: Abwesenheiten
+        new: Abwesenheit hinzufügen
+      new:
+        title: Abwesenheit hinzufügen
+      edit:
+        title: Abwesenheit bearbeiten
+    plans:
+      show:
+        title: Saisonplan %{season}
+        generate: Plan generieren
+    optimization_runs:
+      create:
+        started: Die Berechnung wurde gestartet.
+        already_running: Es läuft bereits eine Berechnung.
+    training_sessions:
+      form:
+        repeat_notice: "Achtung: Mit Wiederholung erstellte Trainings können nach dem Erstellen nur noch einzeln bearbeitet werden."
+      table:
+        starts_at: Beginnt am
+        ends_at: Endet am
+        confirm_delete: Training wirklich löschen?
+      index:
+        title: Trainings
+        new: Training erstellen
+      new:
+        title: Training erstellen
+      edit:
+        title: Training bearbeiten
+  invitations:
+    accept:
+      success: Willkommen im Team %{team}!
+      invalid: Die Einladung ist ungültig oder wurde bereits verwendet.
+      already_member: Du bist bereits Mitglied dieses Teams.
+  mailers:
+    salutation: Hallo %{name}
+    season:
+      enter_absences: Abwesenheiten eintragen
+      announcement:
+        subject: Neue Saison %{season} im Team %{team}
+        body: "Die Saison %{season} im Team %{team} wurde erstellt. Bitte trage deine Abwesenheiten bis zum %{deadline} ein."
+      absence_reminder:
+        subject: Erinnerung, Meldeschluss für die Saison %{season}
+        body: "Der Meldeschluss für Abwesenheiten der Saison %{season} ist am %{deadline}. Bitte trage deine Abwesenheiten rechtzeitig ein."
+    change_request:
+      open: Anfragen öffnen
+      created:
+        subject: Neue Anfrage für dein Training
+        body:
+          swap: "%{requester} möchte das Training am %{training} mit dir tauschen. Bitte nimm die Anfrage an oder lehne sie ab."
+          handover: "%{requester} möchte das Training am %{training} an dich abgeben. Bitte nimm die Anfrage an oder lehne sie ab."
+      accepted:
+        subject: Deine Anfrage wurde angenommen
+        body: "Deine Anfrage für das Training am %{training} wurde angenommen."
+      rejected:
+        subject: Deine Anfrage wurde abgelehnt
+        body: "Deine Anfrage für das Training am %{training} wurde abgelehnt."
+      obsolete:
+        subject: Deine Anfrage ist hinfällig
+        body: "Deine Anfrage für das Training am %{training} ist nicht mehr möglich, weil sich der Plan geändert hat."
+    invitation:
+      subject: Einladung zum Team %{team}
+      invited: "%{owner} hat dich zum Team %{team} auf Let’s Train eingeladen."
+      register: Registrieren und Einladung annehmen
+      already_user_title: Du hast schon ein Konto?
+      accept: Einladung annehmen

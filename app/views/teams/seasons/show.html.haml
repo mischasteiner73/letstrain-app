@@ -1,0 +1,27 @@
+= render ContentComponent.new(title: @season.name, page_icon: 'calendar-range') do |component|
+  - if policy(@season).update? || policy(@season).destroy? || policy(@season).release? || policy(@season).lock?
+    - component.with_actions_section do |menu|
+      - if policy(@season).release?
+        - menu.with_action do
+          = button_to team_season_release_path(@team, @season), class: 'qa-release-season', form: { data: { turbo_confirm: t('teams.seasons.show.confirm_release') } } do
+            = render ActionComponent.new(action_class: 'lt-primary-action', title: t('teams.seasons.show.release'), icon: 'lock-open')
+      - if policy(@season).lock?
+        - menu.with_action do
+          = button_to team_season_release_path(@team, @season), method: :delete, class: 'qa-lock-season' do
+            = render ActionComponent.new(action_class: 'lt-secondary-action', title: t('teams.seasons.show.lock'), icon: 'lock')
+      - if policy(@season).update?
+        - menu.with_action do
+          = link_to edit_team_season_path(@team, @season), class: 'qa-edit-season' do
+            = render ActionComponent.new(action_class: 'lt-secondary-action', title: t('actions.edit'), icon: 'pencil')
+      - if policy(@season).destroy?
+        - menu.with_action do
+          = button_to team_season_path(@team, @season), method: :delete, class: 'qa-delete-season', form: { data: { turbo_confirm: t('teams.seasons.table.confirm_delete') } } do
+            = render ActionComponent.new(action_class: 'lt-danger-action', title: t('actions.delete'), icon: 'trash-2')
+  .mb-8{ class: 'sm:w-2/3' }
+    = render CardComponent.new(title: t('.overview')) do
+      = render FactListComponent.new do |facts|
+        - facts.with_fact(label: Season.human_attribute_name(:name), value: @season.name, additional_classes: 'qa-season-name')
+        - facts.with_fact(label: Season.human_attribute_name(:starts_on), value: l(@season.starts_on), additional_classes: 'qa-season-starts-on')
+        - facts.with_fact(label: Season.human_attribute_name(:ends_on), value: l(@season.ends_on), additional_classes: 'qa-season-ends-on')
+        - facts.with_fact(label: Season.human_attribute_name(:state), value: t("activerecord.attributes.season.states.#{@season.state}"), additional_classes: 'qa-season-state')
+        - facts.with_fact(label: Season.human_attribute_name(:absence_deadline), value: l(@season.absence_deadline), additional_classes: 'qa-season-absence-deadline')

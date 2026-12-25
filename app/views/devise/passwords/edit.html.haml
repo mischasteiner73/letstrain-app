@@ -1,0 +1,10 @@
+= render ContentComponent.new(title: t('.change_your_password'), page_icon: 'lock', layout: :small) do
+  = simple_form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put, data: { turbo: false } }) do |f|
+    = f.error_notification
+    = f.hidden_field :reset_password_token
+    = render FormGroupWrapperComponent.new do
+      = f.input :password, required: true, autofocus: true
+      = f.input :password_confirmation, required: true
+    .flex.justify-end
+      = button_tag(type: :submit, class: 'h-fit') do
+        = render ActionComponent.new(action_class: 'lt-primary-action', title: t('.change_my_password'), icon: 'save')

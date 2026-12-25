@@ -1,0 +1,7 @@
+= render ContentComponent.new(title: t('.title'), page_icon: 'sliders-horizontal') do |component|
+  - if policy(TeamOptimizationRule.new(team: @team)).reset?
+    - component.with_actions_section do |menu|
+      - menu.with_action do
+        = button_to reset_team_team_optimization_rules_path(@team), class: 'qa-reset-rules', form: { data: { turbo_confirm: t('.confirm_reset') } } do
+          = render ActionComponent.new(action_class: 'lt-secondary-action', title: t('.reset'), icon: 'rotate-ccw')
+  = render Teams::TeamOptimizationRules::TableComponent.new(team: @team, optimization_rules: @optimization_rules, team_optimization_rules: @team_optimization_rules, current_user:)

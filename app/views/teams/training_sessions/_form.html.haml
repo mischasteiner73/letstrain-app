@@ -1,0 +1,13 @@
+= simple_form_for([@team, @season, @training_session], html: { data: { turbo: false, controller: ('training-time' if @training_session.new_record?) }, class: 'lt-form-wrapper' }) do |f|
+  = f.error_notification
+  - if @training_session.new_record?
+    .mb-4
+      = render CalloutComponent.new(text: t('teams.training_sessions.form.repeat_notice'), type: :notice)
+  = render FormGroupWrapperComponent.new do
+    = f.input :starts_at, as: :datetime, html5: true, required: true, autofocus: true, input_html: { data: { training_time_target: 'startsAt', action: 'change->training-time#suggestEnd' } }
+    = f.input :ends_at, as: :datetime, html5: true, required: true, input_html: { data: { training_time_target: 'endsAt' } }
+    = f.input :participants, as: :integer, required: true, input_html: { min: 1 }
+    - if @training_session.new_record?
+      .sm:col-span-2
+        = f.input :repeat, collection: TrainingSession::REPEATS, include_blank: false, label_method: ->(repeat) { t("activerecord.attributes.training_session.repeats.#{repeat}") }
+  = render FormActionsComponent.new(back_path: team_season_training_sessions_path(@team, @season))

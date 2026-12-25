@@ -1,0 +1,5 @@
+.lt-content-width.mx-auto.flex.w-full.flex-col.gap-y-2.px-2.pt-4.sm:px-0
+  - if notice.present?
+    = render CalloutComponent.new(text: notice, type: :notice)
+  - if alert.present?
+    = render CalloutComponent.new(text: alert, type: :alert)

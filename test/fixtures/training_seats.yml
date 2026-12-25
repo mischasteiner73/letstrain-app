@@ -1,0 +1,39 @@
+winter_first_anna:
+  training_session: winter_first
+  team_member: anna_in_tennis_club
+  pinned: true
+
+winter_first_boris:
+  training_session: winter_first
+  team_member: boris_in_tennis_club
+  pinned: true
+
+winter_first_free_a:
+  training_session: winter_first
+
+winter_first_free_b:
+  training_session: winter_first
+
+winter_first_free_c:
+  training_session: winter_first
+
+winter_first_free_d:
+  training_session: winter_first
+
+winter_second_free_a:
+  training_session: winter_second
+
+winter_second_free_b:
+  training_session: winter_second
+
+winter_second_free_c:
+  training_session: winter_second
+
+winter_second_free_d:
+  training_session: winter_second
+
+winter_second_free_e:
+  training_session: winter_second
+
+winter_second_free_f:
+  training_session: winter_second

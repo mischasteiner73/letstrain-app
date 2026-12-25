@@ -1,0 +1,10 @@
+.flex.sm:hidden.gap-x-2.items-center.w-full.py-0.5
+  - if icon
+    %i.size-6{ data: { lucide: icon } }
+  %span.text-nowrap= title
+
+.hidden.sm:flex.max-w-fit.gap-x-2.items-center.justify-center.rounded{ class: "#{action_class} #{title ? 'px-2' : 'px-1'} #{size_classes}" }
+  - if icon
+    %i.shrink-0{ data: { lucide: icon } }
+  - if title
+    %p.text-nowrap= title

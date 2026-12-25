@@ -1,0 +1,32 @@
+= render ContentComponent.new(title: @team.name, page_icon: 'layout-dashboard') do |component|
+  - if policy(@team).update?
+    - component.with_actions_section do |menu|
+      - menu.with_action do
+        = link_to edit_team_path(@team), class: 'qa-edit-team' do
+          = render ActionComponent.new(action_class: 'lt-secondary-action', title: t('.edit'), icon: 'pencil')
+  .grid.grid-cols-1.gap-8.mt-4{ class: 'sm:grid-cols-2' }
+    = render CardComponent.new(title: t('.upcoming_trainings')) do
+      - if @upcoming_training_sessions.any?
+        %ul.qa-upcoming-trainings.divide-y.divide-lt-gray-20
+          - @upcoming_training_sessions.each do |training_session|
+            %li.qa-upcoming-training.py-2= training_session.decorate.display_starts_at
+      - else
+        %p.qa-no-upcoming-trainings.text-lt-gray= t('.no_upcoming_trainings')
+      - if @my_team_member
+        = link_to team_team_member_upcoming_trainings_path(@team, @my_team_member), class: 'qa-all-trainings-link lt-small-button lt-secondary-action mt-4' do
+          %i.size-4{ data: { lucide: 'calendar-clock' } }
+          = t('.all_trainings')
+    .flex.flex-col.gap-4
+      = render CardComponent.new(title: t('.season')) do
+        - if @season
+          %p.mb-2.text-sm.text-lt-gray= @season.decorate.display_range
+          = link_to (policy(@season).show_plan? ? team_season_plan_path(@team, @season) : team_season_path(@team, @season)), class: 'qa-season-link lt-small-button lt-secondary-action' do
+            %i.size-4{ data: { lucide: 'calendar-range' } }
+            = @season.name
+        - else
+          %p.qa-no-season.text-lt-gray= t('.no_season')
+      - if @my_team_member
+        = render CardComponent.new(title: t('.me')) do
+          = link_to team_team_member_path(@team, @my_team_member), class: 'qa-my-team-member-link lt-small-button lt-secondary-action' do
+            %i.size-4{ data: { lucide: 'user' } }
+            = @my_team_member.decorate.full_name

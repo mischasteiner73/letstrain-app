@@ -1,0 +1,16 @@
+= turbo_stream_from @season, :optimization
+= render ContentComponent.new(title: t('.title', season: @season.name), page_icon: 'table', layout: :wide) do |component|
+  - if @latest_run || @can_generate
+    - component.with_actions_section do |menu|
+      - if @latest_run
+        - menu.with_action do
+          %button.qa-toggle-drawer{ type: 'button', data: { action: 'drawer#toggle' } }
+            = render ActionComponent.new(action_class: 'lt-secondary-action', title: t('optimization_run.toggle'), icon: 'panel-right')
+      - if @can_generate
+        - menu.with_action do
+          = button_to team_season_optimization_runs_path(@team, @season), class: 'qa-generate-plan' do
+            = render ActionComponent.new(action_class: 'lt-primary-action', title: t('.generate'), icon: 'wand-sparkles')
+  = tag.div(data: { react_component: 'SeasonPlan',
+                    props: { season_id: @season.id, locale: I18n.locale }.to_json })
+- content_for :drawer do
+  = render OptimizationRunComponent.new(run: @latest_run, can_evaluate: @can_evaluate)

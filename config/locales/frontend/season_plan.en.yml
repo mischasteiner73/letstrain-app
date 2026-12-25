@@ -1,0 +1,10 @@
+en:
+  frontend:
+    season_plan:
+      free_seats: Free seats
+      member: Member
+      absent: Absent
+      trainings: Trainings
+      no_trainings: There are no trainings in this season yet.
+      load_error: The plan could not be loaded.
+      save_error: The seat could not be assigned.

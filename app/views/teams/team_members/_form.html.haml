@@ -1,0 +1,18 @@
+= simple_form_for([@team, @team_member], html: { data: { turbo: false, controller: 'play-mode' }, class: 'lt-form-wrapper' }) do |f|
+  = f.error_notification
+  = render FormGroupWrapperComponent.new do
+    = f.input :firstname, required: true, autofocus: true
+    = f.input :lastname, required: true
+    .sm:col-span-2
+      = f.input :email, required: true
+    .sm:col-span-2
+      = f.input :play_mode, collection: TeamMember.play_modes.keys, include_blank: false, label_method: ->(mode) { t("activerecord.attributes.team_member.play_modes.#{mode}") }, input_html: { data: { play_mode_target: 'mode', action: 'change->play-mode#toggle' } }
+    .sm:col-span-2{ class: ('hidden' unless @team_member.play_mode_percentage?), data: { play_mode_target: 'percentage' } }
+      = f.input :play_percentage, as: :integer, required: true, input_html: { min: 0, max: 100 }
+    .sm:col-span-2{ class: ('hidden' unless @team_member.play_mode_range?), data: { play_mode_target: 'range' } }
+      .grid.gap-x-4.sm:grid-cols-2
+        = f.input :minimum_trainings, as: :integer, input_html: { min: 0 }
+        = f.input :maximum_trainings, as: :integer, input_html: { min: 0 }
+    - unless @team_member.owner?
+      = f.input :role, collection: TeamMember.roles.keys, include_blank: false, label_method: ->(role) { t("activerecord.attributes.team_member.roles.#{role}") }
+  = render FormActionsComponent.new(back_path: (@team_member.persisted? ? team_team_member_path(@team, @team_member) : team_team_members_path(@team)))

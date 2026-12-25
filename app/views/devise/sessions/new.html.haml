@@ -1,0 +1,12 @@
+= render ContentComponent.new(title: t('.sign_in'), page_icon: 'log-in', layout: :small) do
+  = simple_form_for(resource, as: resource_name, url: session_path(resource_name), html: { data: { turbo: false } }) do |f|
+    = render FormGroupWrapperComponent.new do
+      .sm:col-span-2
+        = f.input :email, required: false, autofocus: true
+      .sm:col-span-2
+        = f.input :password, required: false
+      = f.input :remember_me, as: :boolean
+    = render DeviseActionsComponent.new do |component|
+      - component.with_form_button do
+        = button_tag(type: :submit, class: 'h-fit') do
+          = render ActionComponent.new(action_class: 'lt-primary-action', title: t('.sign_in'), icon: 'log-in')

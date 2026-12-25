@@ -1,0 +1,6 @@
+= simple_form_for([@team, @team_member, @absence], html: { data: { turbo: false }, class: 'lt-form-wrapper' }) do |f|
+  = f.error_notification
+  = render FormGroupWrapperComponent.new do
+    = f.input :starts_on, as: :date, html5: true, required: true, autofocus: true
+    = f.input :ends_on, as: :date, html5: true, required: true
+  = render FormActionsComponent.new(back_path: team_team_member_absences_path(@team, @team_member))

@@ -1,0 +1,10 @@
+- rule = @team_optimization_rule.optimization_rule
+= render ContentComponent.new(title: t("optimization_rules.#{rule.name_id}.name"), page_icon: 'sliders-horizontal') do
+  = simple_form_for([@team, @team_optimization_rule], html: { data: { turbo: false }, class: 'lt-form-wrapper' }) do |f|
+    = f.error_notification
+    = render FormGroupWrapperComponent.new do
+      = f.input :weight, as: :integer, required: true, autofocus: true, hint: t('teams.team_optimization_rules.edit.weight_hint', min: rule.min_weight, max: rule.max_weight)
+      = f.input :level, collection: TeamOptimizationRule::LEVELS.map { |level| [t("team_optimization_rules.levels.#{level}"), level] }, include_blank: false, disabled: !rule.can_change_level?
+      - if rule.tolerance?
+        = f.input :tolerance, as: :integer, required: true, hint: t('teams.team_optimization_rules.edit.tolerance_hint')
+    = render FormActionsComponent.new(back_path: team_team_optimization_rule_path(@team, @team_optimization_rule))

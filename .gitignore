@@ -1,0 +1,17 @@
+/.bundle
+/log/*
+!/log/.keep
+/tmp/*
+!/tmp/.keep
+/node_modules
+/public/vite*
+/public/assets
+/coverage
+.env*
+/config/**/*.key
+/storage/*
+.DS_Store
+
+# Ignore key files for decrypting credentials and more.
+/config/credentials/*.key
+

@@ -1,0 +1,40 @@
+anna_in_tennis_club:
+  team: tennis_club
+  user: anna
+  firstname: Anna
+  lastname: Meier
+  email: anna@example.com
+  token: token-anna
+  role: admin
+
+boris_in_tennis_club:
+  team: tennis_club
+  user: boris
+  firstname: Boris
+  lastname: Keller
+  email: boris@example.com
+  token: token-boris
+
+carla_in_tennis_club:
+  team: tennis_club
+  user: carla
+  firstname: Carla
+  lastname: Weber
+  email: carla@example.com
+  token: token-carla
+  role: admin
+
+erik_invited:
+  team: tennis_club
+  firstname: Erik
+  lastname: Huber
+  email: erik@example.com
+  token: token-erik
+
+boris_in_other_team:
+  team: other_team
+  user: boris
+  firstname: Boris
+  lastname: Keller
+  email: boris@example.com
+  token: token-boris-other

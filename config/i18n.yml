@@ -1,0 +1,5 @@
+# Translations for the React code, exported with `bundle exec i18n export`.
+translations:
+  - file: "app/javascript/i18n/translations.json"
+    patterns:
+      - "*.frontend.*"

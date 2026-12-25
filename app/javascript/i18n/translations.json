@@ -1,0 +1,28 @@
+{
+  "de": {
+    "frontend": {
+      "season_plan": {
+        "absent": "Abwesend",
+        "free_seats": "Freie Plätze",
+        "load_error": "Der Plan konnte nicht geladen werden.",
+        "member": "Mitglied",
+        "no_trainings": "Für diese Saison gibt es noch keine Trainings.",
+        "save_error": "Der Platz konnte nicht zugewiesen werden.",
+        "trainings": "Trainings"
+      }
+    }
+  },
+  "en": {
+    "frontend": {
+      "season_plan": {
+        "absent": "Absent",
+        "free_seats": "Free seats",
+        "load_error": "The plan could not be loaded.",
+        "member": "Member",
+        "no_trainings": "There are no trainings in this season yet.",
+        "save_error": "The seat could not be assigned.",
+        "trainings": "Trainings"
+      }
+    }
+  }
+}

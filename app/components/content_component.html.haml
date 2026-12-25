@@ -1,0 +1,12 @@
+.mx-auto.h-full.w-screen{ class: wrapper_class }
+  .bg-lt-white.border.border-lt-gray-20.border-solid.sm:rounded-lg.print:border-none
+    .flex.justify-between.print:hidden.gap-x-4.border-b.border-b-solid.border-b-lt-gray-20.p-5
+      .flex.items-top.gap-x-3.md:shrink-0{ class: 'md:max-w-2/3' }
+        - if page_icon.present?
+          .flex.items-center.justify-center.bg-lt-green-05.rounded-sm.aspect-square{ class: 'w-[32px] h-[32px]' }
+            %i.text-lt-green{ 'data-lucide': page_icon, class: 'w-[24px]' }
+        %h1.lt-h1= title
+      .flex.flex-wrap.gap-x-3.print:hidden
+        = actions_section
+    .mt-8.print:mt-0.sm:px-5.pb-5.px-2
+      = content

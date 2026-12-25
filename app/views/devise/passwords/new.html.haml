@@ -1,0 +1,10 @@
+= render ContentComponent.new(title: t('.forgot_your_password'), page_icon: 'lock-open', layout: :small) do
+  = simple_form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, data: { turbo: false } }) do |f|
+    = f.error_notification
+    = render FormGroupWrapperComponent.new do
+      .sm:col-span-2
+        = f.input :email, required: true, autofocus: true
+    = render DeviseActionsComponent.new do |component|
+      - component.with_form_button do
+        = button_tag(type: :submit, class: 'h-fit') do
+          = render ActionComponent.new(action_class: 'lt-primary-action', title: t('.send_me_reset_password_instructions'), icon: 'send')

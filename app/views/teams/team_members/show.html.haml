@@ -1,0 +1,24 @@
+= render ContentComponent.new(title: @team_member.decorate.full_name, page_icon: 'contact') do |component|
+  - if policy(@team_member).invite? || policy(@team_member).update? || policy(@team_member).destroy?
+    - component.with_actions_section do |menu|
+      - if policy(@team_member).invite?
+        - menu.with_action do
+          = button_to team_team_member_invitation_path(@team, @team_member), class: 'qa-invite' do
+            = render ActionComponent.new(action_class: 'lt-secondary-action', title: t('teams.team_members.table.invite'), icon: 'mail')
+      - if policy(@team_member).update?
+        - menu.with_action do
+          = link_to edit_team_team_member_path(@team, @team_member), class: 'qa-edit-team-member' do
+            = render ActionComponent.new(action_class: 'lt-secondary-action', title: t('actions.edit'), icon: 'pencil')
+      - if policy(@team_member).destroy?
+        - menu.with_action do
+          = button_to team_team_member_path(@team, @team_member), method: :delete, class: 'qa-delete-team-member', form: { data: { turbo_confirm: t('teams.team_members.table.confirm_delete') } } do
+            = render ActionComponent.new(action_class: 'lt-danger-action', title: t('actions.delete'), icon: 'trash-2')
+  .mb-8{ class: 'sm:w-2/3' }
+    = render CardComponent.new(title: t('.overview')) do
+      = render FactListComponent.new do |facts|
+        - facts.with_fact(label: TeamMember.human_attribute_name(:firstname), value: @team_member.firstname, additional_classes: 'qa-team-member-firstname')
+        - facts.with_fact(label: TeamMember.human_attribute_name(:lastname), value: @team_member.lastname, additional_classes: 'qa-team-member-lastname')
+        - facts.with_fact(label: TeamMember.human_attribute_name(:email), value: @team_member.email, additional_classes: 'qa-team-member-email break-all')
+        - facts.with_fact(label: TeamMember.human_attribute_name(:play_percentage), value: @team_member.decorate.display_play, additional_classes: 'qa-team-member-play')
+        - facts.with_fact(label: TeamMember.human_attribute_name(:role), value: t("activerecord.attributes.team_member.roles.#{@team_member.role}"), additional_classes: 'qa-team-member-role')
+        - facts.with_fact(label: t('teams.team_members.table.status'), value: t("teams.team_members.table.#{@team_member.decorate.status}"), additional_classes: 'qa-team-member-status')

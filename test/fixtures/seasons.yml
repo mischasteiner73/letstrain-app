@@ -1,0 +1,13 @@
+winter:
+  team: tennis_club
+  name: Winter 2026/27
+  starts_on: 2026-10-01
+  ends_on: 2027-03-31
+  absence_deadline: 2026-09-15
+
+other_season:
+  team: other_team
+  name: Fremde Saison
+  starts_on: 2026-10-01
+  ends_on: 2027-03-31
+  absence_deadline: 2026-09-15

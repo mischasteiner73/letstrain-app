@@ -1,0 +1,24 @@
+= render TableSkeletonComponent.new(desktop_columns: 4, column_sizing: :fixed) do |table|
+  - table.with_header_content do
+    .font-bold= t('teams.training_sessions.table.starts_at')
+    .font-bold= t('teams.training_sessions.table.ends_at')
+    .font-bold= TrainingSession.human_attribute_name(:participants)
+
+  - training_sessions.each do |training_session|
+    - table.with_row(desktop_columns: 4, additional_classes: 'qa-training-session-row') do |row|
+      - row.with_content_area do
+        .qa-training-session-starts-at= training_session.decorate.display_starts_at
+        .qa-training-session-ends-at= training_session.decorate.display_ends_at
+        .qa-training-session-participants= training_session.participants
+
+      - row.with_action_area do
+        - if policy(training_session).update? || policy(training_session).destroy?
+          = render ActionMenuComponent.new do |menu|
+            - if policy(training_session).update?
+              - menu.with_action_item do
+                = link_to edit_team_season_training_session_path(team, season, training_session), class: 'qa-edit-training-session' do
+                  = render IconActionComponent.new(action_text: t('actions.edit'), icon: 'pencil')
+            - if policy(training_session).destroy?
+              - menu.with_action_item do
+                = button_to team_season_training_session_path(team, season, training_session), method: :delete, class: 'qa-delete-training-session', form: { data: { turbo_confirm: t('teams.training_sessions.table.confirm_delete') } } do
+                  = render IconActionComponent.new(action_text: t('actions.delete'), icon: 'trash-2', theme: 'red')

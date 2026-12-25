@@ -1,0 +1,6 @@
+= simple_form_for(@team, html: { data: { turbo: false }, class: 'lt-form-wrapper' }) do |f|
+  = f.error_notification
+  = render FormGroupWrapperComponent.new do
+    .sm:col-span-2
+      = f.input :name, required: true, autofocus: true
+  = render FormActionsComponent.new(back_path: (@team.persisted? ? team_path(@team) : teams_path))

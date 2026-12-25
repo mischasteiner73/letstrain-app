@@ -1,0 +1,7 @@
+.qa-lt-table-skeleton.grid.gap-y-0.5.border-y-2.border-y-lt-gray-20.bg-lt-gray-20.sm:gap-y-px.sm:border-y{ class: "#{additional_classes} #{desktop_column_class} #{mobile_column_class}" }
+  .col-span-2.hidden.grid-cols-subgrid.items-center.gap-x-4.bg-lt-white.py-2.sm:grid{ class: desktop_header_column_span_class }
+    = header_content
+    %div
+
+  - rows.each do |row|
+    = row

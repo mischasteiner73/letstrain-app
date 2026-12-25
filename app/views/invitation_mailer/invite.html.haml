@@ -1,0 +1,5 @@
+%p= t('mailers.salutation', name: @team_member.decorate.full_name)
+%p= t('mailers.invitation.invited', team: @team_member.team.name, owner: @team_member.team.user.decorate.full_name)
+%p= link_to t('mailers.invitation.register'), @register_and_accept_invitation_url
+%h4= t('mailers.invitation.already_user_title')
+%p= link_to t('mailers.invitation.accept'), @accept_invitation_url

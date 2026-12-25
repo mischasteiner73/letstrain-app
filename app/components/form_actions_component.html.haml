@@ -1,0 +1,5 @@
+.flex.items-center.justify-end.gap-x-3
+  - if back_path.present?
+    = link_to t('actions.cancel'), back_path, class: 'qa-cancel lt-cancel-action rounded px-4 py-2 text-lg text-nowrap'
+
+  = button_tag save_title, type: :submit, class: 'qa-save lt-primary-action rounded px-4 py-2 text-lg text-nowrap'

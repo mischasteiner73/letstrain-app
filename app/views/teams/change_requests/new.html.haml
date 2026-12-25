@@ -1,0 +1,15 @@
+= render ContentComponent.new(title: t(".title.#{@kind}"), page_icon: 'repeat') do
+  %p.mb-4.qa-requester-training= @change_request.requester_seat.training_session.decorate.display_starts_at
+  - if @candidates.any?
+    = simple_form_for(@change_request, url: team_team_member_change_requests_path(@team, @team_member), html: { data: { turbo: false }, class: 'lt-form-wrapper' }) do |f|
+      = f.error_notification
+      = hidden_field_tag :requester_seat_id, @change_request.requester_seat_id
+      = hidden_field_tag :kind, @kind
+      = render FormGroupWrapperComponent.new do
+        - if @kind == :swap
+          = f.input :requested_seat_id, collection: @candidates, label_method: ->(seat) { "#{seat.training_session.decorate.display_starts_at} (#{seat.team_member.decorate.full_name})" }, value_method: :id, label: t('.swap_with'), required: true, input_html: { class: 'qa-candidate', data: { controller: 'tom-select' } }
+        - else
+          = f.input :counterpart_id, collection: @candidates, label_method: ->(member) { member.decorate.full_name }, value_method: :id, label: t('.hand_to'), required: true, input_html: { class: 'qa-candidate', data: { controller: 'tom-select' } }
+      = render FormActionsComponent.new(back_path: team_team_member_upcoming_trainings_path(@team, @team_member), save_title: t('.send'))
+  - else
+    %p.qa-no-candidates.text-lt-gray= t('.no_candidates')

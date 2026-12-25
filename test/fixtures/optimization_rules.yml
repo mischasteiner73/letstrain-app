@@ -1,0 +1,36 @@
+person_unavailable:
+  name_id: personUnavailable
+  default_level: hard
+  can_change_level: true
+  min_weight: 1
+  max_weight: 1000
+  default_weight: 1
+  order_no: 1
+
+person_not_double_booked:
+  name_id: personNotDoubleBooked
+  default_level: hard
+  can_change_level: false
+  min_weight: 1
+  max_weight: 1000
+  default_weight: 1
+  order_no: 2
+
+seats_per_person:
+  name_id: seatsPerPerson
+  default_level: soft
+  can_change_level: false
+  min_weight: 1
+  max_weight: 1000
+  default_weight: 100
+  order_no: 3
+
+play_with_everybody:
+  name_id: playWithEverybody
+  default_level: soft
+  can_change_level: false
+  min_weight: 1
+  max_weight: 1000
+  default_weight: 1
+  default_tolerance: 1
+  order_no: 4

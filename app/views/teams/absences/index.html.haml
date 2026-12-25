@@ -1,0 +1,7 @@
+= render ContentComponent.new(title: t('.title'), page_icon: 'calendar-off') do |component|
+  - if policy(@team_member.absences.new).new?
+    - component.with_actions_section do |menu|
+      - menu.with_action do
+        = link_to new_team_team_member_absence_path(@team, @team_member), class: 'qa-new-absence' do
+          = render ActionComponent.new(action_class: 'lt-primary-action', title: t('.new'), icon: 'plus')
+  = render Teams::Absences::TableComponent.new(team: @team, team_member: @team_member, absences: @absences, current_user:)

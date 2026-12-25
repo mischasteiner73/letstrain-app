@@ -1,0 +1,29 @@
+= render TableSkeletonComponent.new(desktop_columns: 5, column_sizing: :fixed) do |table|
+  - table.with_header_content do
+    .font-bold= Season.human_attribute_name(:name)
+    .font-bold= t('teams.seasons.table.range')
+    .font-bold= Season.human_attribute_name(:absence_deadline)
+    .font-bold= Season.human_attribute_name(:state)
+
+  - seasons.each do |season|
+    - table.with_row(desktop_columns: 5, additional_classes: 'qa-season-row') do |row|
+      - row.with_content_area do
+        .font-bold
+          = link_to season.name, team_season_path(team, season), class: 'qa-season-name hover:underline'
+        .qa-season-range= season.decorate.display_range
+        .qa-season-absence-deadline= l(season.absence_deadline)
+        .qa-season-state= t("activerecord.attributes.season.states.#{season.state}")
+
+      - row.with_action_area do
+        = render ActionMenuComponent.new do |menu|
+          - menu.with_action_item do
+            = link_to team_season_path(team, season), class: 'qa-show-season' do
+              = render IconActionComponent.new(action_text: t('actions.show'), icon: 'eye')
+          - if policy(season).update?
+            - menu.with_action_item do
+              = link_to edit_team_season_path(team, season), class: 'qa-edit-season' do
+                = render IconActionComponent.new(action_text: t('actions.edit'), icon: 'pencil')
+          - if policy(season).destroy?
+            - menu.with_action_item do
+              = button_to team_season_path(team, season), method: :delete, class: 'qa-delete-season', form: { data: { turbo_confirm: t('teams.seasons.table.confirm_delete') } } do
+                = render IconActionComponent.new(action_text: t('actions.delete'), icon: 'trash-2', theme: 'red')

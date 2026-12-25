@@ -1,0 +1,14 @@
+= render TableSkeletonComponent.new(desktop_columns: 2, column_sizing: :fixed) do |table|
+  - table.with_header_content do
+    .font-bold= Team.human_attribute_name(:name)
+
+  - teams.each do |team|
+    - table.with_row(desktop_columns: 2, additional_classes: 'qa-team-row') do |row|
+      - row.with_content_area do
+        .font-bold.text-lt-green= link_to team.name, team_path(team)
+
+      - row.with_action_area do
+        = render ActionMenuComponent.new do |menu|
+          - menu.with_action_item do
+            = link_to team_path(team) do
+              = render IconActionComponent.new(action_text: t('actions.show'), icon: 'eye')

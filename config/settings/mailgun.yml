@@ -1,0 +1,4 @@
+production:
+  api_key: "<%= Rails.application.credentials.dig(:mailgun, :api_key) %>"
+  domain: "mg.pia-planer.ch"
+  api_host: "api.eu.mailgun.net"

@@ -1,0 +1,5 @@
+node_modules
+public
+tmp
+vendor
+app/javascript/i18n/translations.json

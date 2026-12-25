@@ -1,0 +1,11 @@
+.relative.sm:hidden{ data: { controller: 'dropdown' } }
+  %button.qa-open-mobile-action-menu.flex.size-9.items-center.justify-center.rounded.border.border-lt-gray-20.p-1{ type: 'button', data: { action: 'click->dropdown#toggle' } }
+    %i.text-lt-gray-60{ data: { lucide: 'ellipsis-vertical' } }
+  %ul.qa-mobile-action-menu-content.absolute.right-0.z-10.hidden.w-max.rounded.border.border-lt-gray-20.bg-lt-white{ role: 'list', data: { dropdown_target: 'menu' } }
+    - action_items.each do |action_item|
+      %li.flex.h-10.items-center.border-b.border-lt-gray-20.px-2.text-lt-gray{ class: 'last:border-b-0' }
+        = action_item
+
+.hidden.gap-x-2.sm:flex.qa-desktop-action-menu
+  - action_items.each do |action_item|
+    = action_item

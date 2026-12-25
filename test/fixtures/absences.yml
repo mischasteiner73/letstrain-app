@@ -1,0 +1,14 @@
+boris_holiday:
+  team_member: boris_in_tennis_club
+  starts_on: 2026-12-20
+  ends_on: 2027-01-03
+
+anna_trip:
+  team_member: anna_in_tennis_club
+  starts_on: 2027-02-01
+  ends_on: 2027-02-07
+
+boris_summer:
+  team_member: boris_in_tennis_club
+  starts_on: 2028-07-01
+  ends_on: 2028-07-14

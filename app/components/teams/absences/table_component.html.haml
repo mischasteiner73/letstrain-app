@@ -1,0 +1,20 @@
+= render TableSkeletonComponent.new(desktop_columns: 2, column_sizing: :fixed) do |table|
+  - table.with_header_content do
+    .font-bold= t('teams.absences.table.period')
+
+  - absences.each do |absence|
+    - table.with_row(desktop_columns: 2, additional_classes: 'qa-absence-row') do |row|
+      - row.with_content_area do
+        .font-bold.qa-absence-range= absence.decorate.display_range
+
+      - row.with_action_area do
+        - if policy(absence).update? || policy(absence).destroy?
+          = render ActionMenuComponent.new do |menu|
+            - if policy(absence).update?
+              - menu.with_action_item do
+                = link_to edit_team_team_member_absence_path(team, team_member, absence), class: 'qa-edit-absence' do
+                  = render IconActionComponent.new(action_text: t('actions.edit'), icon: 'pencil')
+            - if policy(absence).destroy?
+              - menu.with_action_item do
+                = button_to team_team_member_absence_path(team, team_member, absence), method: :delete, class: 'qa-delete-absence', form: { data: { turbo_confirm: t('teams.absences.table.confirm_delete') } } do
+                  = render IconActionComponent.new(action_text: t('actions.delete'), icon: 'trash-2', theme: 'red')

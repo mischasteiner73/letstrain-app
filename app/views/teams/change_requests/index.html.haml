@@ -1,0 +1,28 @@
+= render ContentComponent.new(title: t('.title'), page_icon: 'repeat') do
+  - if @change_requests.any?
+    = render TableSkeletonComponent.new(desktop_columns: 2, column_sizing: :fixed) do |table|
+      - table.with_header_content do
+        .font-bold= t('.request')
+      - @change_requests.each do |change_request|
+        - table.with_row(desktop_columns: 2, additional_classes: 'qa-change-request') do |row|
+          - row.with_content_area do
+            .font-bold.qa-change-request-description= change_request.decorate.display_description
+            .mt-1
+              %span.lt-badge.qa-change-request-state{ class: change_request.decorate.badge_class }= t("change_requests.states.#{change_request.state}")
+          - row.with_action_area do
+            - policy = policy(change_request)
+            - if policy.accept? || policy.withdraw?
+              = render ActionMenuComponent.new do |menu|
+                - if policy.accept?
+                  - menu.with_action_item do
+                    = button_to accept_team_team_member_change_request_path(@team, @team_member, change_request), method: :patch, class: 'qa-accept-change-request' do
+                      = render IconActionComponent.new(action_text: t('.accept'), icon: 'check')
+                  - menu.with_action_item do
+                    = button_to reject_team_team_member_change_request_path(@team, @team_member, change_request), method: :patch, class: 'qa-reject-change-request' do
+                      = render IconActionComponent.new(action_text: t('.reject'), icon: 'x', theme: 'red')
+                - if policy.withdraw?
+                  - menu.with_action_item do
+                    = button_to withdraw_team_team_member_change_request_path(@team, @team_member, change_request), method: :patch, class: 'qa-withdraw-change-request' do
+                      = render IconActionComponent.new(action_text: t('.withdraw'), icon: 'undo-2', theme: 'red')
+  - else
+    %p.qa-no-change-requests.text-lt-gray= t('.empty')

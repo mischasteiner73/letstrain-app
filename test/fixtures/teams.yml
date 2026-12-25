@@ -1,0 +1,9 @@
+tennis_club:
+  url_identifier: tennisclub
+  name: Tennis Club
+  user: anna
+
+other_team:
+  url_identifier: otherteam
+  name: Other Team
+  user: boris

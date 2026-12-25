@@ -1,0 +1,62 @@
+%nav.bg-lt-green-dark.text-lt-white
+  .lt-top-bar.lt-content-width.mx-auto
+    .qa-nav-left.flex.items-center
+      - if current_user.present? && top_level_items.any?
+        .qa-mobile-nav.relative.sm:hidden{ data: { controller: 'dropdown' } }
+          %button.qa-open-mobile-nav.flex.size-8.items-center.justify-center.rounded.border.border-lt-white{ type: 'button', title: t('navigation.menu'), data: { action: 'click->dropdown#toggle' } }
+            %i.size-5{ data: { lucide: 'menu' } }
+          %ul.absolute.left-0.top-10.z-40.hidden.min-w-56.rounded.border-2.border-lt-gray-20.bg-lt-white.py-1.text-lt-gray.shadow-md{ data: { dropdown_target: 'menu' } }
+            - top_level_items.each do |first|
+              %li.qa-mobile-nav-item
+                %a.block.px-4.py-2.hover:bg-lt-gray-05{ href: first.path_to_use, class: first.active? ? 'font-bold text-lt-green' : '' }= first.label
+                - if first.active?
+                  - first.accessible_children.each do |second|
+                    %a.block.py-2.pl-8.pr-4.hover:bg-lt-gray-05{ href: second.path_to_use, class: second.active? ? 'font-bold text-lt-green' : '' }= second.label
+                    - second.accessible_children.each do |third|
+                      %a.block.py-2.pl-12.pr-4.hover:bg-lt-gray-05{ href: third.path_to_use, class: third.active? ? 'font-bold text-lt-green' : '' }= third.label
+        %ul.qa-nav-items.hidden.gap-x-10.sm:flex
+          - top_level_items.each do |item|
+            %li.qa-nav-item
+              %a{ href: item.path_to_use, class: first_level_class(item) }= item.label
+    %a.qa-logo.text-center.font-roboto-slab.text-xl.font-extrabold.text-lt-white{ href: '/', title: 'Let’s Train' }
+      %span{ class: 'hidden sm:inline' }
+        Let’s
+        %span.text-lt-ball Train
+      %span{ class: 'sm:hidden' }
+        != 'L<span class="text-lt-ball">T</span>'
+    .flex.items-center.justify-end.gap-4
+      - if current_user.present?
+        .qa-profile-desktop.relative{ data: { controller: 'dropdown' } }
+          %button.qa-user-menu-button.flex.size-8.cursor-pointer.items-center.justify-center.rounded-full.bg-lt-white{ type: 'button', title: current_user.decorate.full_name, data: { action: 'click->dropdown#toggle' } }
+            %i.size-5.text-lt-gray-80{ data: { lucide: 'user' } }
+          .qa-user-menu.absolute.right-0.top-10.z-40.hidden.w-56.rounded.border-2.border-lt-gray-20.bg-lt-white.text-lt-gray.shadow-md{ data: { dropdown_target: 'menu' } }
+            .border-b.border-lt-gray-20.px-4.py-2
+              %p.font-bold.text-lt-gray-80= current_user.decorate.full_name
+              %p.qa-user-email.text-sm= current_user.email
+            = helpers.link_to helpers.teams_path, class: 'qa-teams-link flex items-center gap-x-2 px-4 py-2 hover:bg-lt-gray-05' do
+              %i.size-5{ data: { lucide: 'users' } }
+              = t('navigation.teams')
+            = helpers.link_to helpers.edit_user_registration_path, class: 'qa-profile-link flex items-center gap-x-2 px-4 py-2 hover:bg-lt-gray-05' do
+              %i.size-5{ data: { lucide: 'user-cog' } }
+              = t('navigation.profile')
+            = helpers.button_to helpers.destroy_user_session_path, method: :delete, class: 'qa-sign-out flex w-full cursor-pointer items-center gap-x-2 px-4 py-2 hover:bg-lt-gray-05', form: { class: 'border-t border-lt-gray-20' } do
+              %i.size-5{ data: { lucide: 'log-out' } }
+              = t('navigation.sign_out')
+      - else
+        = render 'navigation/locale_switch', active_class: 'font-bold text-lt-ball', hover_class: 'hover:text-lt-ball'
+
+- if second_level_items.any?
+  .qa-second-level-navigation.hidden.border-b.border-lt-gray-20.bg-lt-white.sm:block
+    .lt-content-width.mx-auto.flex.h-14.items-center.gap-x-4.px-4.text-lg
+      - second_level_items.each do |item|
+        %a{ href: item.path_to_use, class: second_level_class(item) }= item.label
+
+= render FlashComponent.new(notice:, alert:)
+
+- if third_level_items.any?
+  .qa-third-level-navigation.lt-content-width.mx-auto.w-full.mt-8.hidden.sm:block
+    .ml-2.flex.flex-wrap.gap-x-2.gap-y-1
+      - third_level_items.each do |item|
+        %a{ href: item.path_to_use, class: third_level_class(item) }= item.label
+- else
+  .mt-4.sm:mt-8

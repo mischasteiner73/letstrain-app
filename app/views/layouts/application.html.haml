@@ -1,0 +1,25 @@
+!!! 5
+%html{ lang: I18n.locale }
+  %head
+    %title= content_for(:title) || 'Let’s Train'
+    %meta{ name: 'viewport', content: 'width=device-width,initial-scale=1' }
+    %link{ rel: 'icon', href: '/icon.svg', type: 'image/svg+xml' }
+    %link{ rel: 'icon', href: '/icon.png', type: 'image/png' }
+    %link{ rel: 'apple-touch-icon', href: '/icon.png' }
+    = csrf_meta_tags
+    = csp_meta_tag
+    - if Rails.env.test?
+      %meta{ name: 'testing' }
+    = yield :head
+    = vite_client_tag
+    = vite_react_refresh_tag
+    = vite_stylesheet_tag 'application.css'
+    = vite_javascript_tag 'application'
+
+  %body.font-sans.m-0.tracking-wide{ class: ["#{controller_name}-#{action_name}", 'sm:overflow-scroll'], data: { turbo_prefetch: 'false' } }
+    .flex.min-h-screen.max-w-screen.flex-col{ class: 'lg:flex-row', data: { controller: 'drawer', action: 'season-plan:changed@window->drawer#planChanged' } }
+      .flex.w-full.min-w-0.flex-col.bg-lt-white.sm:bg-lt-gray-05
+        = render Navigation::Component.new(tree: navigation_tree, current_user:, notice:, alert:)
+        .lt-content.mb-10
+          = yield
+      = yield :drawer

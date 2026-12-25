@@ -1,0 +1,10 @@
+.flex.flex-wrap.gap-2
+  - if devise_mapping.recoverable? && controller_name != 'passwords'
+    = link_to new_password_path(resource_name) do
+      = render ActionComponent.new(title: t('.forgot_your_password'), action_class: 'lt-secondary-action', icon: 'lock-open')
+  - if controller_name != 'sessions'
+    = link_to new_session_path(resource_name) do
+      = render ActionComponent.new(title: t('.sign_in'), action_class: 'lt-secondary-action', icon: 'log-in')
+  - if devise_mapping.registerable? && controller_name != 'registrations'
+    = link_to new_registration_path(resource_name) do
+      = render ActionComponent.new(title: t('.sign_up'), action_class: 'lt-secondary-action', icon: 'user-plus')

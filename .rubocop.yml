@@ -1,0 +1,47 @@
+---
+plugins:
+- rubocop-capybara
+- rubocop-minitest
+- rubocop-rails
+- rubocop-rake
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 4.0
+  Exclude:
+  - bin/**/*
+  - db/schema.rb
+  - db/*_schema.rb
+  - node_modules/**/*
+  - tmp/**/*
+  - vendor/**/*
+  - config/initializers/simple_form*.rb
+  - config/initializers/devise.rb
+  - config/initializers/content_security_policy.rb
+
+Style/Documentation:
+  Enabled: false
+
+Style/StringLiterals:
+  EnforcedStyle: single_quotes
+
+Metrics/AbcSize:
+  Exclude:
+  - db/migrate/**/*
+
+Metrics/MethodLength:
+  Exclude:
+  - db/migrate/**/*
+
+Metrics/ClassLength:
+  Max: 150
+  Exclude:
+  - test/**/*
+
+Metrics/BlockLength:
+  Exclude:
+  - config/**/*
+  - test/**/*
+
+Minitest/MultipleAssertions:
+  Max: 5

@@ -1,0 +1,22 @@
+= render ContentComponent.new(title: t('.title'), page_icon: 'calendar-clock') do
+  - if @training_sessions.any?
+    = render TableSkeletonComponent.new(desktop_columns: 2, column_sizing: :fixed) do |table|
+      - table.with_header_content do
+        .font-bold= TrainingSession.model_name.human(count: 1)
+      - @training_sessions.each do |training_session|
+        - table.with_row(desktop_columns: 2, additional_classes: 'qa-upcoming-training') do |row|
+          - row.with_content_area do
+            .font-bold= training_session.decorate.display_starts_at
+            .text-lt-gray= training_session.season.name
+          - row.with_action_area do
+            - seat = @seats[training_session.id]
+            - if seat && policy(ChangeRequest.new(requester_seat: seat)).new?
+              = render ActionMenuComponent.new do |menu|
+                - menu.with_action_item do
+                  = link_to new_team_team_member_change_request_path(@team, @team_member, requester_seat_id: seat.id, kind: :swap), class: 'qa-swap-training' do
+                    = render IconActionComponent.new(action_text: t('.swap'), icon: 'repeat')
+                - menu.with_action_item do
+                  = link_to new_team_team_member_change_request_path(@team, @team_member, requester_seat_id: seat.id, kind: :handover), class: 'qa-handover-training' do
+                    = render IconActionComponent.new(action_text: t('.handover'), icon: 'arrow-right-from-line')
+  - else
+    %p.qa-no-upcoming-trainings.text-lt-gray= t('.empty')
