@@ -2,7 +2,7 @@
 
 class TeamPolicy < ApplicationPolicy
   def show?
-    record.member?(user)
+    record.viewer?(user)
   end
 
   def create?

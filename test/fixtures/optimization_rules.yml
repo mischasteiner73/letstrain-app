@@ -34,3 +34,13 @@ play_with_everybody:
   default_weight: 1
   default_tolerance: 1
   order_no: 4
+
+spread_over_season:
+  name_id: spreadOverSeason
+  default_level: soft
+  can_change_level: false
+  min_weight: 1
+  max_weight: 1000
+  default_weight: 1
+  default_tolerance: 1
+  order_no: 5

@@ -36,7 +36,7 @@ class SeasonsTest < ApplicationSystemTestCase
     fill_in 'Name', with: 'Sommer 2027'
     fill_in 'Beginn', with: '01.04.2027'
     fill_in 'Ende', with: '30.09.2027'
-    fill_in 'Meldeschluss Abwesenheiten', with: '15.03.2027'
+    fill_in 'Meldeschluss Sperrdaten', with: '15.03.2027'
     click_button 'Speichern'
 
     assert_selector '.qa-season-name', text: 'Sommer 2027'

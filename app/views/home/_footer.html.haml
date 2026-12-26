@@ -1,0 +1,6 @@
+%footer.qa-landing-footer.mt-auto.border-t.border-lt-gray-20.px-4.py-8.text-center.text-sm.text-lt-gray
+  %p.font-roboto-slab.font-bold.text-lt-green-dark Let’s Train
+  %p.mt-2.flex.flex-wrap.justify-center.gap-x-4
+    = link_to t('landing.imprint'), imprint_path, class: 'qa-imprint-link lt-link'
+    = link_to t('landing.privacy'), privacy_path, class: 'qa-privacy-link lt-link'
+    = mail_to 'mischa@pia-planer.ch', t('landing.contact'), class: 'lt-link'

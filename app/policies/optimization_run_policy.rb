@@ -5,6 +5,10 @@ class OptimizationRunPolicy < ApplicationPolicy
     admin?
   end
 
+  def show?
+    record.season.team.admin_viewer?(user)
+  end
+
   # A released plan is final, so only a locked one can be generated again.
   def generation_possible?
     admin? && record.season.state_locked? && !other_run_active?

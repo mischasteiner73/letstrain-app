@@ -4,7 +4,7 @@ require 'application_system_test_case'
 
 class AuthenticationTest < ApplicationSystemTestCase
   test 'anonymous visitors land on the sign in page without navigation items' do
-    visit root_path
+    visit teams_path
 
     assert_current_path new_user_session_path
     assert_selector '.qa-alert-box', text: 'Sie müssen sich anmelden oder registrieren, um fortzufahren.'

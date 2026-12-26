@@ -30,6 +30,7 @@ Rails.application.routes.draw do
     resources :seasons, module: :teams do
       resources :training_sessions, except: :show
       resource :plan, only: :show
+      resource :statistic, only: :show
       resource :release, only: %i[create destroy], controller: 'season_releases'
       resources :optimization_runs, only: :create
     end
@@ -39,6 +40,9 @@ Rails.application.routes.draw do
     resources :seasons, only: :show
     resources :training_seats, only: :update
   end
+
+  get 'impressum', to: 'pages#imprint', as: :imprint
+  get 'datenschutz', to: 'pages#privacy', as: :privacy
 
   root 'home#index'
 end

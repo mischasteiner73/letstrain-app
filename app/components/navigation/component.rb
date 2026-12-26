@@ -2,15 +2,22 @@
 
 module Navigation
   class Component < ViewComponent::Base
-    def initialize(tree:, current_user: nil, notice: nil, alert: nil)
+    def initialize(controller_path:, team: nil, team_member: nil, season: nil, current_user: nil, # rubocop:disable Metrics/ParameterLists
+                   notice: nil, alert: nil)
       super()
       @current_user = current_user
-      @tree = tree
+      @tree = TreeBuilder.new(team: persisted(team), team_member: persisted(team_member), season: persisted(season),
+                              controller_path:, current_user:).main_navigation_tree
       @notice = notice
       @alert = alert
     end
 
     private
+
+    # forms of new records pass unsaved ones
+    def persisted(record)
+      record if record&.persisted?
+    end
 
     attr_reader :tree, :current_user, :notice, :alert
 

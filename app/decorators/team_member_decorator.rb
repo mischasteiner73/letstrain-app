@@ -23,4 +23,8 @@ class TeamMemberDecorator < ApplicationDecorator
   def full_name
     "#{firstname} #{lastname}"
   end
+
+  def short_name
+    "#{firstname} #{lastname.to_s.first}."
+  end
 end

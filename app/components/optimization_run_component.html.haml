@@ -8,8 +8,10 @@
       .qa-plan-changed.mb-4.flex.flex-col.gap-2{ class: ('hidden' unless run.outdated?), data: { drawer_target: 'changed' } }
         = render CalloutComponent.new(text: t('optimization_run.plan_changed'), type: :notice)
         = helpers.button_to helpers.team_season_optimization_runs_path(run.season.team, run.season, kind: :evaluate), class: 'qa-validate-plan' do
-          = render ActionComponent.new(action_class: 'lt-primary-action', title: t('optimization_run.validate'), icon: 'circle-check')
-    = render CalloutComponent.new(text: message, type: callout_type)
+          = render ActionComponent.new(action_class: 'lt-secondary-action', title: t('optimization_run.validate'), icon: 'circle-check')
+    = render CalloutComponent.new(text: message, type: callout_type) do
+      - if countdown_ends_at
+        %span.qa-countdown.font-bold{ data: { controller: 'countdown', countdown_ends_at_value: countdown_ends_at.iso8601 } }= "#{remaining_seconds} s"
     - if run.finished?
       %p.mt-2.text-sm.qa-optimization-score= "#{t('optimization_run.score')}: #{run.score}"
       .qa-optimization-counts.my-4.grid.grid-cols-3.border-t.border-lt-gray-20.pt-4

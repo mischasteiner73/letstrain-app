@@ -1,0 +1,6 @@
+.px-3.space-y-6.text-lt-gray
+  - sections.each do |section|
+    %section.qa-legal-section
+      %h2.lt-h3= section[:title]
+      - section[:lines].each do |line|
+        %p.mt-2= line

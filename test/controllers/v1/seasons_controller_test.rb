@@ -46,6 +46,21 @@ module V1
       assert response.parsed_body['policies']['seats']['update']
     end
 
+    test '#show, only an admin learns which seats were given by hand' do
+      sign_in users(:boris)
+      get v1_season_path(seasons(:winter))
+
+      assert(response.parsed_body['seats'].none? { |seat| seat.key?('pinned') })
+
+      sign_in users(:carla)
+      get v1_season_path(seasons(:winter))
+
+      seats = response.parsed_body['seats']
+
+      assert(seats.all? { |seat| seat.key?('pinned') })
+      assert(seats.any? { |seat| seat['pinned'] })
+    end
+
     test '#show, gives a percentage member the expected range of trainings' do
       sign_in users(:boris)
       get v1_season_path(seasons(:winter))

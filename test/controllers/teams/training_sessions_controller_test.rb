@@ -9,11 +9,11 @@ module Teams
       @season = seasons(:winter)
     end
 
-    test '#index, a plain member sees the sessions but cannot create them' do
+    test '#index, a plain member cannot see or create sessions' do
       sign_in users(:boris)
       get team_season_training_sessions_path(@team, @season)
 
-      assert_response :success
+      assert_redirected_to root_path
 
       assert_no_difference 'TrainingSession.count' do
         post team_season_training_sessions_path(@team, @season),

@@ -94,17 +94,27 @@ module Navigation
     end
 
     def season_tabs
-      [training_sessions_tab, plan_tab]
+      [training_sessions_tab, plan_tab, statistics_tab]
     end
 
     def training_sessions_tab
       Item.new(label: I18n.t('navigation.training_sessions'), path: team_season_training_sessions_path(team, season),
-               active: controller_path == 'teams/training_sessions')
+               active: controller_path == 'teams/training_sessions',
+               access: -> { Pundit.policy(current_user, season.training_sessions.new).index? })
     end
 
     def plan_tab
       Item.new(label: I18n.t('navigation.season_plan'), path: team_season_plan_path(team, season),
                active: controller_path == 'teams/plans', access: -> { Pundit.policy(current_user, season).show_plan? })
+    end
+
+    def statistics_tab
+      Item.new(label: I18n.t('navigation.statistics'), path: team_season_statistic_path(team, season),
+               active: controller_path == 'teams/statistics', access: -> { statistics_allowed? })
+    end
+
+    def statistics_allowed?
+      Pundit.policy(current_user, season).show_statistics?
     end
 
     def section_node(label:, controller:, list_path:, record:, record_label:, record_path:, # rubocop:disable Metrics/ParameterLists

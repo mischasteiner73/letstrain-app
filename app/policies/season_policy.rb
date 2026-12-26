@@ -2,11 +2,11 @@
 
 class SeasonPolicy < ApplicationPolicy
   def index?
-    record.team.member?(user)
+    record.team.viewer?(user)
   end
 
   def show?
-    record.team.member?(user)
+    record.team.viewer?(user)
   end
 
   def create?
@@ -19,7 +19,11 @@ class SeasonPolicy < ApplicationPolicy
 
   # Members only see the plan once it is released.
   def show_plan?
-    record.team.admin?(user) || (record.team.member?(user) && record.state_released?)
+    record.team.admin_viewer?(user) || (record.team.member?(user) && record.state_released?)
+  end
+
+  def show_statistics?
+    record.team.admin_viewer?(user)
   end
 
   def release?

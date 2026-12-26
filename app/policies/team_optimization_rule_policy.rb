@@ -3,11 +3,11 @@
 class TeamOptimizationRulePolicy < ApplicationPolicy
   # The rules are only for admins.
   def index?
-    record.team.admin?(user)
+    record.team.admin_viewer?(user)
   end
 
   def show?
-    record.team.admin?(user)
+    record.team.admin_viewer?(user)
   end
 
   def create?

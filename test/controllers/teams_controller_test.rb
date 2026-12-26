@@ -22,6 +22,7 @@ class TeamsControllerTest < ActionDispatch::IntegrationTest
     get team_path(teams(:tennis_club))
 
     assert_response :success
+    assert_select '.qa-feedback a.qa-feedback-link[href=?]', 'mailto:mischa@pia-planer.ch'
   end
 
   test '#show, a member without a seat still sees the dashboard' do
@@ -60,6 +61,7 @@ class TeamsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to team_path(team)
     assert_equal users(:dora), team.user
+    assert_equal OptimizationRule.pluck(:id).sort, team.team_optimization_rules.pluck(:optimization_rule_id).sort
   end
 
   test '#create, renders errors without a name' do

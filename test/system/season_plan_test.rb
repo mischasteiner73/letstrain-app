@@ -50,6 +50,18 @@ class SeasonPlanTest < ApplicationSystemTestCase
     assert_selector '.qa-optimization-run'
   end
 
+  test 'the countdown of a running calculation ticks down' do
+    use_javascript_driver
+    OptimizationRun.create!(season: seasons(:winter), state: :running, started_at: Time.current)
+    sign_in_as :anna
+    visit team_season_plan_path(teams(:tennis_club), seasons(:winter))
+
+    first = find('.qa-countdown').text.to_i
+
+    assert_no_selector '.qa-countdown', exact_text: "#{first} s", wait: 5
+    assert_operator find('.qa-countdown').text.to_i, :<, first
+  end
+
   test 'changing a seat offers to validate the plan, which makes a validation run' do
     use_javascript_driver
     OptimizationRun.create!(season: seasons(:winter), state: :finished, finished_at: Time.current, feasible: true)

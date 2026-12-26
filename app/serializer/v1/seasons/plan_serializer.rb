@@ -3,9 +3,12 @@
 module V1
   module Seasons
     class PlanSerializer
-      def self.seat(seat)
-        { id: seat.id, training_session_id: seat.training_session_id, team_member_id: seat.team_member_id,
-          pinned: seat.pinned }
+      # Only admins learn whether a seat was given by hand or planned by the optimizer.
+      def self.seat(seat, with_pinned: true)
+        { id: seat.id, training_session_id: seat.training_session_id,
+          team_member_id: seat.team_member_id }.tap do |hash|
+          hash[:pinned] = seat.pinned if with_pinned
+        end
       end
 
       def initialize(season, current_user)
@@ -60,7 +63,8 @@ module V1
       end
 
       def seats
-        sessions.flat_map(&:training_seats).sort_by(&:id).map { |seat| self.class.seat(seat) }
+        with_pinned = season.team.admin_viewer?(current_user)
+        sessions.flat_map(&:training_seats).sort_by(&:id).map { |seat| self.class.seat(seat, with_pinned:) }
       end
     end
   end

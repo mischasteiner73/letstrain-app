@@ -3,12 +3,21 @@
 require 'test_helper'
 
 class TeamTest < ActiveSupport::TestCase
+  include ActionMailer::TestHelper
+
   test 'creating a team adds the owner as a joined team member and generates the url identifier' do
     team = Team.create!(name: 'New Team', user: users(:dora))
 
     assert_predicate team.url_identifier, :present?
     assert_equal [users(:dora)], team.team_members.map(&:user)
     assert_equal 'Dora Frei', team.team_members.first.decorate.full_name
+  end
+
+  test 'creating a team notifies the operator by mail' do
+    assert_enqueued_emails 1 do
+      Team.create!(name: 'New Team', user: users(:dora))
+    end
+    assert_enqueued_email_with AdminMailer, :team_created, args: [Team.find_by!(name: 'New Team')]
   end
 
   test 'requires a name' do

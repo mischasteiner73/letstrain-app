@@ -14,13 +14,14 @@ de:
     all: Alle
     planning: Planung
     seasons: Saisons
-    absences: Abwesenheiten
+    absences: Sperrdaten
     upcoming_trainings: Meine Trainings
     change_requests: Anfragen
     training_sessions: Trainings
     optimization: Optimierung
     rules: Regeln
-    season_plan: Plan
+    season_plan: Saisonplan
+    statistics: Statistik
   activerecord:
     attributes:
       team_optimization_rule:
@@ -53,12 +54,12 @@ de:
         name: Name
         starts_on: Beginn
         ends_on: Ende
-        absence_deadline: Meldeschluss Abwesenheiten
+        absence_deadline: Meldeschluss Sperrdaten
         state: Status
         states:
           locked: Gesperrt
           released: Für alle freigegeben
-        send_absence_reminder_mails: Erinnerungs-E-Mails zu Abwesenheiten senden
+        send_absence_reminder_mails: Erinnerungs-E-Mails zu Sperrdaten senden
       absence:
         starts_on: Von
         ends_on: Bis
@@ -77,7 +78,7 @@ de:
       team: Team
       team_member: Mitglied
       season: Saison
-      absence: Abwesenheit
+      absence: Sperrdatum
       training_session: Training
       change_request: Tauschanfrage
     errors:
@@ -137,12 +138,101 @@ de:
   simple_form:
     error_notification:
       default_message: Deine Eingabe konnte nicht gespeichert werden. Bitte überprüfe die markierten Felder.
+  landing:
+    title: Let’s Train – Vollautomatische Trainingsplanung
+    headline: Vollautomatische Trainingsplanung
+    subline: Let’s Train plant die Trainings deines Tennisteams für die ganze Saison – fair, ausgewogen und in Sekunden. Dabei behältst du jederzeit die Kontrolle und kannst alles nach Wunsch anpassen.
+    free_badge: Komplett kostenlos
+    free_note: Kostenlos nutzbar – ohne Abo und ohne Kreditkarte.
+    register: Registrieren
+    login: Anmelden
+    features_title: Was Let’s Train für dein Team tut
+    features:
+      automatic:
+        icon: wand-sparkles
+        title: Der Plan entsteht von selbst
+        text: Du erfasst Team, Mitglieder und Trainingstage. Let’s Train berechnet daraus den Plan für die ganze Saison.
+      absences:
+        icon: calendar-x
+        title: Sperrdaten werden beachtet
+        text: Jedes Mitglied trägt seine Sperrdaten selbst ein. Wer gesperrt ist, wird nie eingeteilt.
+      fair:
+        icon: handshake
+        title: Alle spielen mit allen
+        text: Die Paarungen wechseln, damit sich möglichst alle gleich oft begegnen.
+      spread:
+        icon: chart-no-axes-column
+        title: Gleichmässig über die Saison
+        text: Die Trainings jedes Mitglieds sind über alle Monate verteilt, nicht alle am Anfang oder am Ende.
+      manual:
+        icon: square-pen
+        title: Alles bleibt manuell anpassbar
+        text: Der berechnete Plan ist ein Vorschlag. Du kannst jeden Platz von Hand ändern und den Plan danach jederzeit prüfen lassen.
+    steps_title: So funktioniert es
+    steps:
+      - Team erstellen und Mitglieder einladen
+      - Die Mitglieder tragen ihre Sperrdaten ein
+      - Let’s Train berechnet den Plan
+      - Plan prüfen, wenn nötig anpassen und freigeben
+      - Anfragen für Änderungen laufen direkt über die App
+    cta_title: Bereit für den ersten Plan?
+    cta_text: Registriere dich – es ist komplett kostenlos – und plane deine Saison in wenigen Minuten.
+    imprint: Impressum
+    imprint_sections:
+      - title: Herausgeber
+        lines:
+          - Mischa Steiner
+          - Austrasse 4
+          - CH-8045 Zürich
+          - mischa@pia-planer.ch
+    privacy: Datenschutz
+    privacy_sections:
+      - title: Verantwortlicher
+        lines:
+          - "Verantwortlich für Let’s Train ist Mischa Steiner, Austrasse 4, CH-8045 Zürich, mischa@pia-planer.ch. Diese Datenschutzerklärung informiert über Art, Umfang und Zweck der Verarbeitung personenbezogener Daten. Sie basiert auf dem Schweizer Datenschutzgesetz (DSG) und der europäischen Datenschutz-Grundverordnung (DSGVO)."
+      - title: Erhobene Daten
+        lines:
+          - "Website-Besuch: Beim Aufruf der Seiten speichert der Server technische Daten wie IP-Adresse, Browsertyp sowie Datum und Zeit des Zugriffs."
+          - "Benutzerkonto: Vorname, Nachname, E-Mail-Adresse, Passwort (nur verschlüsselt gespeichert), Sprache sowie Zeitpunkt und IP-Adresse der letzten Anmeldungen."
+          - "Teamdaten: Mitglieder eines Teams mit Name, E-Mail-Adresse, Spielwünschen und Sperrdaten sowie die Trainingspläne und Änderungsanfragen. Diese Daten werden von den Administrierenden und den Mitgliedern des Teams selbst erfasst."
+      - title: Zweck der Datenverarbeitung
+        lines:
+          - "Die Daten werden ausschliesslich verwendet, um Let’s Train bereitzustellen: Anmeldung, Planung der Trainings, Benachrichtigungen per E-Mail und Support. Zur Sicherheit und zur Fehlersuche werden Zugriffe protokolliert. Für den Support kann der Betreiber die Daten aller Teams lesend einsehen, aber nicht verändern."
+      - title: Rechtsgrundlage
+        lines:
+          - "Die Verarbeitung erfolgt zur Erfüllung der Nutzung von Let’s Train (Art. 6 Abs. 1 lit. b DSGVO) und aus berechtigtem Interesse am sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO)."
+      - title: Speicherung und Löschung
+        lines:
+          - "Die Daten werden auf Servern von Exoscale gespeichert. Sie werden nur so lange aufbewahrt, wie es für den Zweck nötig ist. Auf Anfrage wird das Benutzerkonto gelöscht, soweit dem keine gesetzliche Pflicht entgegensteht. Daten eines Teams können von dessen Administrierenden gelöscht werden."
+      - title: Automatisierte Verarbeitung
+        lines:
+          - "Let’s Train erstellt Trainingspläne automatisch aus den eingegebenen Daten. Die Pläne können jederzeit von den Administrierenden angepasst werden. Es findet kein Profiling mit rechtlicher Wirkung statt."
+      - title: Weitergabe an Dritte
+        lines:
+          - "Für den Versand von E-Mails (zum Beispiel Einladungen und Erinnerungen) wird der Dienst Mailgun mit Servern in der EU eingesetzt. Dabei werden E-Mail-Adresse, Name und der Inhalt der Nachricht übermittelt. Darüber hinaus werden Daten nicht an Dritte weitergegeben, ausser wir sind gesetzlich dazu verpflichtet."
+      - title: Cookies
+        lines:
+          - "Let’s Train verwendet nur technisch notwendige Cookies für die Anmeldung und die gewählte Sprache. Es gibt keine Analyse- oder Werbe-Cookies und keine externen Tracking-Dienste."
+      - title: Rechte der betroffenen Personen
+        lines:
+          - "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Schreibe dazu an mischa@pia-planer.ch."
+      - title: Sicherheit
+        lines:
+          - "Die Verbindung ist mit TLS verschlüsselt, Passwörter werden nur als Hash gespeichert und der Zugriff auf die Daten ist auf das Nötige beschränkt. Gib dein Passwort nie weiter und melde dich auf fremden Computern immer ab."
+      - title: Gültigkeit und Änderungen
+        lines:
+          - "Diese Datenschutzerklärung gilt seit dem 26.12.2026. Änderungen bleiben vorbehalten. Sind einzelne Bestimmungen ungültig, bleiben die übrigen davon unberührt."
+      - title: Kontakt
+        lines:
+          - "Mischa Steiner, Austrasse 4, CH-8045 Zürich, mischa@pia-planer.ch"
+    contact: Kontakt
   languages:
     de: Deutsch
     en: Englisch
   devise:
     registrations:
       edit:
+        title: Profil bearbeiten
         current_password_hint: Nur nötig, um die E-Mail oder das Passwort zu ändern.
         language: Sprache
       signed_up: ''
@@ -164,6 +254,7 @@ de:
     validate: Plan prüfen
     toggle: Regelverletzungen
     pair_details: "%{partner}: %{value} (Soll %{min}–%{max})"
+    month_details: "%{month}: %{value} (Soll %{min}–%{max})"
     level_names:
       hard: Harte Regeln
       soft: Weiche Regeln
@@ -173,10 +264,11 @@ de:
       soft: S
     violations: Verstösse
     constraints:
-      personUnavailable: Mitglied ist abwesend
+      personUnavailable: Mitglied ist gesperrt
       personNotDoubleBooked: Mitglied doppelt eingeplant
       seatsPerPerson: Trainings pro Mitglied
       playWithEverybody: Mit allen spielen
+      spreadOverSeason: Über die Saison verteilen
       seatNotFilled: Platz nicht besetzt
   actions:
     cancel: Abbrechen
@@ -192,8 +284,8 @@ de:
       soft: Weich
   optimization_rules:
     personUnavailable:
-      name: Abwesenheiten beachten
-      description: Wer abwesend ist, wird nicht eingeteilt.
+      name: Sperrdaten beachten
+      description: Wer an einem Tag gesperrt ist, wird dort nicht eingeteilt.
     personNotDoubleBooked:
       name: Keine Doppelbelegung
       description: Niemand spielt zur gleichen Zeit in mehreren Trainings.
@@ -203,6 +295,9 @@ de:
     playWithEverybody:
       name: Mit allen spielen
       description: Alle treffen sich in der Saison etwa gleich oft. Die Toleranz bestimmt, wie stark die Anzahl Begegnungen vom Erwartungswert abweichen darf.
+    spreadOverSeason:
+      name: Über die Saison verteilen
+      description: Die Trainings jeder Person sind gleichmässig auf die Monate der Saison verteilt. Die Toleranz bestimmt, wie stark die Trainings pro Monat vom Erwartungswert abweichen darf.
   change_requests:
     description:
       swap: "%{requester} möchte das Training am %{give} gegen das Training am %{take} mit %{counterpart} tauschen"
@@ -223,6 +318,8 @@ de:
       title: Team bearbeiten
     show:
       edit: Team bearbeiten
+      feedback: Fehlt dir ein Feature? Melde dich, so können wir Let’s Train für dich erweitern und verbessern.
+      feedback_link: Schreib uns
       upcoming_trainings: Meine nächsten Trainings
       no_upcoming_trainings: Du hast keine anstehenden Trainings.
       all_trainings: Alle zukünftigen Trainings anzeigen
@@ -274,7 +371,7 @@ de:
         hard: "Hart: Diese Regel darf nie verletzt werden. Bevor letstrain eine harte Regel verletzt, lässt sie einen Trainingsplatz frei. Zum Beispiel bei zu vielen Sperrdaten an einem Trainingstag."
         soft: "Weich: Diese Regel darf im Notfall verletzt werden, jede Verletzung kostet aber Strafpunkte. Der Optimierer sucht den Plan mit den wenigsten Strafpunkten."
         penalty_title: Strafpunkte
-        penalty: "Je höher die Strafpunkte einer weichen Regel sind, desto wichtiger ist sie. Wenn sich zwei weiche Regeln widersprechen, wird die mit den höheren Strafpunkten eher eingehalten."
+        penalty: "Je höher die Strafpunkte einer weichen Regel sind, desto wichtiger ist sie. Wenn sich zwei weiche Regeln widersprechen, wird die mit den höheren Strafpunkten eher eingehalten. Ist es dir zum Beispiel wichtiger, dass alle mit allen spielen, als dass die Trainings über die Saison verteilt sind, gib der Regel «Mit allen spielen» höhere Strafpunkte als «Über die Saison verteilen»."
         recommendation_title: Empfehlung
         recommendation: "Lass die Regeln am Anfang so, wie sie sind. Die Standardwerte passen für die meisten Teams. Ändere erst etwas, wenn der Plan nicht zu deinen Wünschen passt. Mit «Alle auf Standard» kannst du jederzeit zurücksetzen."
       tolerance_help:
@@ -330,18 +427,32 @@ de:
     absences:
       table:
         period: Zeitraum
-        confirm_delete: Abwesenheit wirklich löschen?
+        confirm_delete: Sperrdatum wirklich löschen?
       index:
-        title: Abwesenheiten
-        new: Abwesenheit hinzufügen
+        title: Sperrdaten
+        new: Sperrdatum hinzufügen
       new:
-        title: Abwesenheit hinzufügen
+        title: Sperrdatum hinzufügen
       edit:
-        title: Abwesenheit bearbeiten
+        title: Sperrdatum bearbeiten
     plans:
       show:
         title: Saisonplan %{season}
         generate: Plan generieren
+    statistics:
+      show:
+        title: Statistik %{season}
+        empty: Es sind noch keine Plätze vergeben.
+        never_met: Paare, die nie zusammen spielen
+        minimum: Am wenigsten Treffen eines Paars
+        maximum: Am meisten Treffen eines Paars
+        average: Durchschnitt pro Paar
+        matrix: Wer spielt wie oft mit wem
+        members: Pro Mitglied
+        sessions_played: Trainings
+        met: Partner getroffen
+        never_met_with: Nie zusammen mit
+        none: –
     optimization_runs:
       create:
         started: Die Berechnung wurde gestartet.
@@ -367,14 +478,18 @@ de:
       already_member: Du bist bereits Mitglied dieses Teams.
   mailers:
     salutation: Hallo %{name}
+    admin:
+      team_created:
+        subject: "Neues Team: %{team}"
+        body: "Das Team %{team} wurde von %{owner} (%{email}) erstellt."
     season:
-      enter_absences: Abwesenheiten eintragen
+      enter_absences: Sperrdaten eintragen
       announcement:
         subject: Neue Saison %{season} im Team %{team}
-        body: "Die Saison %{season} im Team %{team} wurde erstellt. Bitte trage deine Abwesenheiten bis zum %{deadline} ein."
+        body: "Die Saison %{season} im Team %{team} wurde erstellt. Bitte trage deine Sperrdaten bis zum %{deadline} ein."
       absence_reminder:
         subject: Erinnerung, Meldeschluss für die Saison %{season}
-        body: "Der Meldeschluss für Abwesenheiten der Saison %{season} ist am %{deadline}. Bitte trage deine Abwesenheiten rechtzeitig ein."
+        body: "Der Meldeschluss für Sperrdaten der Saison %{season} ist am %{deadline}. Bitte trage deine Sperrdaten rechtzeitig ein."
     change_request:
       open: Anfragen öffnen
       created:

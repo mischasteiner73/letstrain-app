@@ -14,7 +14,8 @@ class TeamOptimizationRuleTest < ActiveSupport::TestCase
     assert_equal [{ 'name' => 'personUnavailable', 'level' => 'hard', 'weight' => 1 },
                   { 'name' => 'personNotDoubleBooked', 'level' => 'hard', 'weight' => 1 },
                   { 'name' => 'seatsPerPerson', 'level' => 'soft', 'weight' => 100 },
-                  { 'name' => 'playWithEverybody', 'level' => 'soft', 'weight' => 1, 'tolerance' => 1 }], rules
+                  { 'name' => 'playWithEverybody', 'level' => 'soft', 'weight' => 1, 'tolerance' => 1 },
+                  { 'name' => 'spreadOverSeason', 'level' => 'soft', 'weight' => 1, 'tolerance' => 1 }], rules
   end
 
   test 'a new team gets the standard rules' do

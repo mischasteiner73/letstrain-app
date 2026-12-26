@@ -2,7 +2,7 @@
 
 class TrainingSessionPolicy < ApplicationPolicy
   def index?
-    record.season.team.member?(user)
+    record.season.team.admin_viewer?(user)
   end
 
   def create?
@@ -20,6 +20,8 @@ class TrainingSessionPolicy < ApplicationPolicy
   # Members only see the trainings of released seasons, admins see all of their teams.
   class Scope < Scope
     def resolve
+      return scope.all if user.role_admin?
+
       scope.where(season_id: Season.state_released.or(Season.where(team_id: admin_team_ids)).select(:id))
     end
 

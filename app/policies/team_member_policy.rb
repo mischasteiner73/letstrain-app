@@ -2,11 +2,11 @@
 
 class TeamMemberPolicy < ApplicationPolicy
   def index?
-    record.team.member?(user)
+    record.team.viewer?(user)
   end
 
   def show?
-    record.team.member?(user)
+    record.team.viewer?(user)
   end
 
   def create?
@@ -18,7 +18,7 @@ class TeamMemberPolicy < ApplicationPolicy
   end
 
   def show_change_requests?
-    record.user == user || record.team.admin?(user)
+    record.user == user || record.team.admin_viewer?(user)
   end
 
   def invite?

@@ -11,8 +11,6 @@ class ApplicationController < ActionController::Base
 
   rescue_from Pundit::NotAuthorizedError, with: :not_authorized
 
-  helper_method :current_team, :current_team_member, :current_season
-
   protected
 
   def configure_permitted_parameters
@@ -21,18 +19,6 @@ class ApplicationController < ActionController::Base
   end
 
   private
-
-  def current_season
-    @season if @season&.persisted?
-  end
-
-  def current_team_member
-    @team_member if @team_member&.persisted?
-  end
-
-  def current_team
-    @team if @team&.persisted?
-  end
 
   def not_authorized
     redirect_to root_path, alert: t('errors.not_authorized')

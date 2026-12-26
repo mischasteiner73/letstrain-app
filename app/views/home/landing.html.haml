@@ -1,0 +1,38 @@
+- content_for :title, t('landing.title')
+- content_for :content_class, 'flex flex-col mb-0!'
+.qa-landing.flex.flex-1.flex-col
+  %section.bg-lt-green-05.px-4.py-16.text-center.sm:py-24
+    .mx-auto.max-w-200
+      %span.qa-landing-free.inline-flex.items-center.gap-x-2.rounded-full.bg-lt-clay.px-4.py-1.text-sm.font-bold.text-lt-white.sm:text-base
+        %i.size-4{ data: { lucide: 'gift' } }
+        = t('landing.free_badge')
+      %h1.lt-h1.mt-4.text-4xl.sm:text-5xl= t('landing.headline')
+      %p.mx-auto.mt-6.max-w-160.text-lg.text-lt-gray= t('landing.subline')
+      .mt-10= render 'home/buttons'
+      %p.mt-4.text-sm.text-lt-gray= t('landing.free_note')
+
+  %section.lt-content-width.mx-auto.px-4.pt-16
+    %h2.lt-h2.text-center= t('landing.features_title')
+    .mt-10.grid.gap-6.sm:grid-cols-2
+      - %w[automatic absences fair spread manual].each do |feature|
+        .qa-landing-feature.flex.last:odd:sm:col-span-2.gap-x-4.rounded-lg.border.border-lt-gray-20.bg-lt-white.p-5
+          .flex.shrink-0.items-center.justify-center.rounded-sm.bg-lt-green-05.text-lt-green{ class: 'size-[40px]' }
+            %i{ data: { lucide: t("landing.features.#{feature}.icon") }, class: 'w-[24px]' }
+          %div
+            %h3.lt-h3= t("landing.features.#{feature}.title")
+            %p.mt-1.text-lt-gray= t("landing.features.#{feature}.text")
+
+  %section.lt-content-width.mx-auto.px-4.pt-16
+    %h2.lt-h2.text-center= t('landing.steps_title')
+    %ol.mx-auto.mt-10.max-w-160.space-y-4
+      - t('landing.steps').each_with_index do |step, index|
+        %li.qa-landing-step.flex.items-center.gap-x-4
+          %span.flex.shrink-0.items-center.justify-center.rounded-full.bg-lt-clay.font-bold.text-lt-white{ class: 'size-[36px]' }= index + 1
+          %span.text-lg.text-lt-gray= step
+
+  %section.px-4.py-16.text-center
+    %h2.lt-h2= t('landing.cta_title')
+    %p.mt-3.text-lt-gray= t('landing.cta_text')
+    .mt-8= render 'home/buttons'
+
+  = render 'home/footer'

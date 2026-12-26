@@ -6,8 +6,8 @@ module Teams
     before_action :set_season
 
     def show
-      @latest_run = @season.optimization_runs.latest_first.first
       run_policy = policy(OptimizationRun.new(season: @season))
+      @latest_run = @season.optimization_runs.latest_first.first if run_policy.show?
       @can_generate = run_policy.generation_possible?
       @can_evaluate = run_policy.evaluation_possible?
     end

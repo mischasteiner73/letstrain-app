@@ -16,7 +16,6 @@ boris:
   firstname: Boris
   lastname: Keller
   locale: en
-  role: admin
 
 carla:
   <<: *DEFAULTS
@@ -29,3 +28,10 @@ dora:
   email: dora@example.com
   firstname: Dora
   lastname: Frei
+
+sven:
+  <<: *DEFAULTS
+  email: sven@example.com
+  firstname: Sven
+  lastname: Support
+  role: admin

@@ -102,12 +102,15 @@
 
 @layer components {
   .lt-h1 {
+    overflow-wrap: anywhere;
     @apply font-roboto-slab text-3xl font-extrabold text-lt-green-dark;
   }
   .lt-h2 {
+    overflow-wrap: anywhere;
     @apply font-roboto-slab text-2xl font-bold text-lt-green-dark;
   }
   .lt-h3 {
+    overflow-wrap: anywhere;
     @apply font-roboto-slab text-xl font-bold text-lt-green-dark;
   }
   .lt-h4 {

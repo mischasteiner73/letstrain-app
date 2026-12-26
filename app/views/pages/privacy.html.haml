@@ -1,0 +1,5 @@
+- content_for :content_class, 'flex flex-col mb-0!'
+.flex-1
+  = render ContentComponent.new(title: t('landing.privacy'), page_icon: 'shield-check', layout: :small) do
+    = render 'pages/sections', sections: t('landing.privacy_sections')
+= render 'home/footer'

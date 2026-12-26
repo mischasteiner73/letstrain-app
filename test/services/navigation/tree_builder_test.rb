@@ -64,11 +64,11 @@ module Navigation
       assert_equal %w[Saisons Optimierung], shown
     end
 
-    test 'the plan tab is left out when the plan may not be shown' do
+    test 'the trainings and plan tabs are left out for a plain member of a locked season' do
       training = build(@team, 'teams/seasons', nil, seasons(:winter), user: users(:boris)).children.third
       labels = training.active_child.accessible_children.map(&:label)
 
-      assert_equal %w[Detail Trainings], labels
+      assert_equal %w[Detail], labels
     end
 
     test 'a selected season gets a second level entry with a detail tab' do
@@ -85,7 +85,7 @@ module Navigation
       tabs = training.active_child.children
 
       assert_predicate training, :active?
-      assert_equal %w[Detail Trainings Plan], tabs.map(&:label)
+      assert_equal %w[Detail Trainings Saisonplan Statistik], tabs.map(&:label)
       assert_equal ['Trainings'], tabs.select(&:active?).map(&:label)
       assert_equal "/teams/#{@team.url_identifier}/seasons/#{season.id}/training_sessions", tabs.second.path_to_use
     end
@@ -94,8 +94,8 @@ module Navigation
       season = seasons(:winter)
       tabs = build(@team, 'teams/plans', nil, season).children.third.active_child.children
 
-      assert_equal ['Plan'], tabs.select(&:active?).map(&:label)
-      assert_equal "/teams/#{@team.url_identifier}/seasons/#{season.id}/plan", tabs.last.path_to_use
+      assert_equal ['Saisonplan'], tabs.select(&:active?).map(&:label)
+      assert_equal "/teams/#{@team.url_identifier}/seasons/#{season.id}/plan", tabs.third.path_to_use
     end
 
     test 'a selected member has an absences tab that is active in the absences' do
@@ -104,8 +104,8 @@ module Navigation
       tabs = members.active_child.children
 
       assert_predicate members, :active?
-      assert_equal ['Detail', 'Abwesenheiten', 'Meine Trainings', 'Anfragen'], tabs.map(&:label)
-      assert_equal ['Abwesenheiten'], tabs.select(&:active?).map(&:label)
+      assert_equal ['Detail', 'Sperrdaten', 'Meine Trainings', 'Anfragen'], tabs.map(&:label)
+      assert_equal ['Sperrdaten'], tabs.select(&:active?).map(&:label)
       assert_equal "/teams/#{@team.url_identifier}/team_members/#{member.id}/absences", tabs.second.path_to_use
     end
 

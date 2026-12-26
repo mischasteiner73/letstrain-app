@@ -2,7 +2,7 @@
 
 class AbsencePolicy < ApplicationPolicy
   def index?
-    record.team_member.team.member?(user)
+    record.team_member.team.viewer?(user)
   end
 
   def new?

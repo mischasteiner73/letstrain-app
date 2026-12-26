@@ -9,7 +9,7 @@ class TeamOptimizationRulesTest < ApplicationSystemTestCase
     find('.qa-nav-item a', text: 'Planung').click
     find('.qa-second-level-navigation a', text: 'Optimierung').click
 
-    assert_selector '.qa-rule-row', count: 4
+    assert_selector '.qa-rule-row', count: 5
     within('.qa-rule-row', text: 'Mit allen spielen') do
       find('.qa-edit-rule', match: :first, visible: :all).click
     end

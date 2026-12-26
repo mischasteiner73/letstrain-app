@@ -56,6 +56,33 @@ class OptimizationRunComponentTest < ViewComponent::TestCase
     assert_selector '.qa-violation-details', text: ': 4 (', visible: :all
   end
 
+  test 'counts down the time limit while a plan is calculated' do
+    run = OptimizationRun.create!(season: @season, state: :running, started_at: 20.seconds.ago)
+    render_inline(OptimizationRunComponent.new(run:))
+
+    limit = Rails.configuration.x.optimizer.time_limit_seconds
+
+    assert_selector '.qa-countdown', text: /\A(#{limit - 20}|#{limit - 21}) s\z/
+  end
+
+  test 'shows no countdown while a plan is only validated' do
+    run = OptimizationRun.create!(season: @season, state: :running, kind: :evaluate, started_at: Time.current)
+    render_inline(OptimizationRunComponent.new(run:))
+
+    assert_no_selector '.qa-countdown'
+  end
+
+  test 'shows in which month a person held too few or too many seats against the target' do
+    run = OptimizationRun.create!(season: @season, state: :finished, score: '0hard/0medium/-1soft', feasible: true)
+    run.constraint_violations.create!(constraint_name: 'spreadOverSeason', level: 'soft', score: 1,
+                                      team_member: team_members(:anna_in_tennis_club),
+                                      details: { month: '2027-01', min: '1', max: '2', value: '4' })
+    render_inline(OptimizationRunComponent.new(run:))
+
+    assert_selector '.qa-optimization-violation summary', text: 'Über die Saison verteilen (1)'
+    assert_selector '.qa-violation-details', text: 'Januar 2027: 4 (Soll 1–2)', visible: :all
+  end
+
   test 'offers the validation hidden until the plan changed' do
     run = OptimizationRun.create!(season: @season, state: :finished, finished_at: 1.minute.from_now, feasible: true)
     render_inline(OptimizationRunComponent.new(run:, can_evaluate: true))

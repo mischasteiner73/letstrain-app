@@ -1,9 +1,10 @@
-.flex.sm:hidden.gap-x-2.items-center.w-full.py-0.5
+-# Inside the mobile action menu the action is a plain menu item, everywhere else it is a button.
+.hidden.gap-x-2.items-center.w-full.py-0.5{ class: 'in-[.qa-mobile-action-menu-content]:flex sm:in-[.qa-mobile-action-menu-content]:hidden' }
   - if icon
     %i.size-6{ data: { lucide: icon } }
   %span.text-nowrap= title
 
-.hidden.sm:flex.max-w-fit.gap-x-2.items-center.justify-center.rounded{ class: "#{action_class} #{title ? 'px-2' : 'px-1'} #{size_classes}" }
+.flex.max-w-fit.gap-x-2.items-center.justify-center.rounded{ class: "in-[.qa-mobile-action-menu-content]:hidden sm:in-[.qa-mobile-action-menu-content]:flex #{action_class} #{title ? 'px-2' : 'px-1'} #{size_classes}" }
   - if icon
     %i.shrink-0{ data: { lucide: icon } }
   - if title

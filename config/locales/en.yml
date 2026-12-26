@@ -20,7 +20,8 @@ en:
     training_sessions: Trainings
     optimization: Optimization
     rules: Rules
-    season_plan: Plan
+    season_plan: Season plan
+    statistics: Statistics
   activerecord:
     attributes:
       team_optimization_rule:
@@ -134,12 +135,101 @@ en:
               overlaps: overlaps with the season %{name}
             ends_on:
               on_or_after: must be on or after the start
+  landing:
+    title: Let’s Train – Fully automatic training scheduling
+    headline: Fully automatic training scheduling
+    subline: Let’s Train plans the trainings of your tennis team for the whole season – fair, balanced and in seconds. You stay in control at all times and can adjust anything you like.
+    free_badge: Completely free
+    free_note: Free to use – no subscription and no credit card.
+    register: Register
+    login: Log in
+    features_title: What Let’s Train does for your team
+    features:
+      automatic:
+        icon: wand-sparkles
+        title: The plan makes itself
+        text: You enter the team, its members and the training days. Let’s Train calculates the plan for the whole season.
+      absences:
+        icon: calendar-x
+        title: Blocked dates are respected
+        text: Every member enters their own blocked dates. Nobody is scheduled on a day they are blocked.
+      fair:
+        icon: handshake
+        title: Everybody plays with everybody
+        text: The pairings change so that everybody meets everybody about equally often.
+      spread:
+        icon: chart-no-axes-column
+        title: Evenly over the season
+        text: The trainings of every member are spread over all months, not all at the start or the end.
+      manual:
+        icon: square-pen
+        title: Everything stays adjustable by hand
+        text: The calculated plan is a proposal. You can change every seat by hand and have the plan checked again at any time.
+    steps_title: How it works
+    steps:
+      - Create a team and invite the members
+      - The members enter their blocked dates
+      - Let’s Train calculates the plan
+      - Check the plan, adjust it if needed and release it
+      - Change requests go straight through the app
+    cta_title: Ready for the first plan?
+    cta_text: Register – it is completely free – and plan your season in a few minutes.
+    imprint: Legal notice
+    imprint_sections:
+      - title: Publisher
+        lines:
+          - Mischa Steiner
+          - Austrasse 4
+          - CH-8045 Zürich
+          - mischa@pia-planer.ch
+    privacy: Privacy policy
+    privacy_sections:
+      - title: Controller
+        lines:
+          - "Let’s Train is operated by Mischa Steiner, Austrasse 4, CH-8045 Zürich, mischa@pia-planer.ch. This privacy policy explains what personal data is processed, how and why. It is based on the Swiss Federal Act on Data Protection (FADP) and the European General Data Protection Regulation (GDPR)."
+      - title: Data collected
+        lines:
+          - "Website visit: When you open the pages, the server stores technical data such as the IP address, the browser type and the date and time of the request."
+          - "User account: first name, last name, email address, password (stored encrypted only), language, and the time and IP address of the last sign-ins."
+          - "Team data: the members of a team with name, email address, play preferences and blocked dates, as well as the training plans and change requests. This data is entered by the administrators and the members of the team."
+      - title: Purpose of the processing
+        lines:
+          - "The data is used only to provide Let’s Train: sign-in, planning the trainings, notifications by email and support. Accesses are logged for security and to find errors. For support, the operator can read the data of all teams but not change it."
+      - title: Legal basis
+        lines:
+          - "The processing is done to provide the use of Let’s Train (Art. 6 para. 1 lit. b GDPR) and for the legitimate interest in secure operation (Art. 6 para. 1 lit. f GDPR)."
+      - title: Storage and deletion
+        lines:
+          - "The data is stored on servers of Exoscale. It is kept only as long as needed for its purpose. On request the user account is deleted, unless a legal duty prevents it. The administrators of a team can delete the data of their team."
+      - title: Automated processing
+        lines:
+          - "Let’s Train creates training plans automatically from the data entered. The administrators can change the plans at any time. There is no profiling with legal effect."
+      - title: Disclosure to third parties
+        lines:
+          - "To send emails (for example invitations and reminders) the service Mailgun with servers in the EU is used. Email address, name and the content of the message are transmitted. Beyond that, data is not disclosed to third parties unless we are legally obliged to."
+      - title: Cookies
+        lines:
+          - "Let’s Train uses only technically necessary cookies for the sign-in and the chosen language. There are no analytics or advertising cookies and no external tracking services."
+      - title: Rights of the data subjects
+        lines:
+          - "You have the right to access, correction, deletion, restriction of processing, data portability and objection. Write to mischa@pia-planer.ch."
+      - title: Security
+        lines:
+          - "The connection is encrypted with TLS, passwords are stored only as a hash and access to the data is limited to what is needed. Never share your password and always sign out on computers that are not yours."
+      - title: Validity and changes
+        lines:
+          - "This privacy policy is valid since 26.12.2026. Changes are reserved. If single provisions are invalid, the others remain unaffected."
+      - title: Contact
+        lines:
+          - "Mischa Steiner, Austrasse 4, CH-8045 Zürich, mischa@pia-planer.ch"
+    contact: Contact
   languages:
     de: German
     en: English
   devise:
     registrations:
       edit:
+        title: Edit profile
         current_password_hint: Only needed to change the email or the password.
         language: Language
       signed_up: ''
@@ -161,6 +251,7 @@ en:
     validate: Validate plan
     toggle: Violations
     pair_details: "%{partner}: %{value} (target %{min}–%{max})"
+    month_details: "%{month}: %{value} (target %{min}–%{max})"
     level_names:
       hard: Hard rules
       soft: Soft rules
@@ -174,6 +265,7 @@ en:
       personNotDoubleBooked: Member booked twice
       seatsPerPerson: Trainings per member
       playWithEverybody: Play with everybody
+      spreadOverSeason: Spread over the season
       seatNotFilled: Seat not filled
   actions:
     cancel: Cancel
@@ -200,6 +292,9 @@ en:
     playWithEverybody:
       name: Play with everybody
       description: Everybody meets everybody about equally often in the season. The tolerance sets how far the number of meetings may differ from the expected value.
+    spreadOverSeason:
+      name: Spread over the season
+      description: The trainings of every person are spread evenly over the months of the season. The tolerance sets how far the number of trainings per month may differ from the expected value.
   change_requests:
     description:
       swap: "%{requester} wants to swap the training on %{give} for the training on %{take} with %{counterpart}"
@@ -220,6 +315,8 @@ en:
       title: Edit team
     show:
       edit: Edit team
+      feedback: Missing a feature? Get in touch, so we can extend and improve Let’s Train for you.
+      feedback_link: Write to us
       upcoming_trainings: My next trainings
       no_upcoming_trainings: You have no upcoming trainings.
       all_trainings: Show all upcoming trainings
@@ -271,7 +368,7 @@ en:
         hard: "Hard: This rule must never be broken. Before letstrain breaks a hard rule, it leaves a training spot empty. For example when too many people are blocked on one training day."
         soft: "Soft: This rule may be broken if there is no other way, but every violation costs penalty points. The optimizer looks for the plan with the fewest penalty points."
         penalty_title: Penalty points
-        penalty: "The higher the penalty points of a soft rule, the more important it is. If two soft rules contradict each other, the one with the higher penalty points is more likely to be met."
+        penalty: "The higher the penalty points of a soft rule, the more important it is. If two soft rules contradict each other, the one with the higher penalty points is more likely to be met. For example, if it matters more to you that everybody plays with everybody than that the trainings are spread over the season, give \"Play with everybody\" higher penalty points than \"Spread over the season\"."
         recommendation_title: Recommendation
         recommendation: "At first, leave the rules as they are. The defaults fit most teams. Only change something if the plan does not match your wishes. You can reset everything with \"All to default\" at any time."
       tolerance_help:
@@ -339,6 +436,20 @@ en:
       show:
         title: Season plan %{season}
         generate: Generate plan
+    statistics:
+      show:
+        title: Statistics %{season}
+        empty: No seats have been assigned yet.
+        never_met: Pairs that never play together
+        minimum: Fewest meetings of a pair
+        maximum: Most meetings of a pair
+        average: Average per pair
+        matrix: Who plays with whom, and how often
+        members: Per member
+        sessions_played: Trainings
+        met: Partners met
+        never_met_with: Never together with
+        none: –
     optimization_runs:
       create:
         started: The calculation has started.
@@ -364,6 +475,10 @@ en:
       already_member: You are already a member of this team.
   mailers:
     salutation: Hello %{name}
+    admin:
+      team_created:
+        subject: "New team: %{team}"
+        body: "The team %{team} was created by %{owner} (%{email})."
     season:
       enter_absences: Enter absences
       announcement:

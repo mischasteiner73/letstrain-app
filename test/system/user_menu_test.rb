@@ -40,7 +40,8 @@ class UserMenuTest < ApplicationSystemTestCase
     find('.qa-user-menu-button').click
     find('.qa-sign-out').click
 
-    assert_current_path new_user_session_path
+    assert_current_path root_path
+    assert_selector '.qa-landing-login'
     assert_no_selector '.qa-user-menu-button'
   end
 end

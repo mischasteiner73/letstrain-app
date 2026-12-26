@@ -2,7 +2,7 @@
   "de": {
     "frontend": {
       "season_plan": {
-        "absent": "Abwesend",
+        "absent": "Gesperrt",
         "free_seats": "Freie Plätze",
         "load_error": "Der Plan konnte nicht geladen werden.",
         "member": "Mitglied",

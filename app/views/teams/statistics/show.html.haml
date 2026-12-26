@@ -1,0 +1,44 @@
+= render ContentComponent.new(title: t('.title', season: @season.name), page_icon: 'chart-no-axes-column', layout: :wide) do
+  - members = @statistics.members
+  - if members.empty?
+    %p.qa-statistics-empty= t('.empty')
+  - else
+    - summary = @statistics.summary
+    .mb-6.grid.grid-cols-2.gap-3{ class: 'lg:grid-cols-4' }
+      - { never_met: summary.never_met, minimum: summary.minimum, maximum: summary.maximum, average: summary.average }.each do |key, value|
+        = render CardComponent.new(additional_classes: "qa-summary-#{key.to_s.dasherize} w-full") do
+          .text-3xl.font-bold= value
+          .text-sm.text-lt-gray-60= t(".#{key}")
+
+    = render CardComponent.new(title: t('.matrix'), additional_classes: 'qa-meeting-matrix mb-6') do
+      .overflow-x-auto
+        %table.border-collapse.text-sm
+          %thead
+            %tr
+              %th
+              - members.each do |member|
+                %th.px-2.py-1.text-center.font-bold.whitespace-nowrap= member.decorate.short_name
+          %tbody
+            - members.each do |row_member|
+              %tr
+                %th.sticky.left-0.bg-lt-white.px-2.py-1.text-left.font-bold.whitespace-nowrap= row_member.decorate.short_name
+                - members.each do |column_member|
+                  - if row_member == column_member
+                    %td.bg-lt-gray-10
+                  - else
+                    - count = @statistics.meetings(row_member, column_member)
+                    - shade = count.zero? ? 'bg-lt-clay/25 font-bold' : (count > summary.average ? 'bg-lt-green/25' : '')
+                    %td.qa-meeting-cell.border.border-solid.border-lt-gray-20.px-2.py-1.text-center{ class: shade, data: { rows: row_member.id, columns: column_member.id } }= count
+
+    = render CardComponent.new(title: t('.members'), additional_classes: 'w-full') do |card|
+      - members.each do |member|
+        - card.with_section do
+          .qa-member-statistics{ data: { member_id: member.id } }
+            .font-bold= member.decorate.full_name
+            .text-sm
+              = "#{t('.sessions_played')}: #{@statistics.sessions_played(member)}"
+              = " · #{t('.met')}: #{members.size - 1 - @statistics.never_met_with(member).size} / #{members.size - 1}"
+            - never = @statistics.never_met_with(member)
+            .text-sm.text-lt-gray-60
+              = "#{t('.never_met_with')}: "
+              %span.qa-never-met-with= never.any? ? never.map { |other| other.decorate.short_name }.to_sentence : t('.none')

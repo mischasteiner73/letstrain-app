@@ -50,6 +50,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
     get edit_user_registration_path
 
     assert_response :success
+    assert_select 'h1', text: 'Profil bearbeiten'
   end
 
   test 'changes name and language without the current password' do
@@ -83,7 +84,7 @@ class AuthenticationTest < ActionDispatch::IntegrationTest
     sign_in users(:anna)
 
     delete destroy_user_session_path
-    get root_path
+    get teams_path
 
     assert_redirected_to new_user_session_path
   end

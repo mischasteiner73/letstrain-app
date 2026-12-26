@@ -30,3 +30,6 @@
           = link_to team_team_member_path(@team, @my_team_member), class: 'qa-my-team-member-link lt-small-button lt-secondary-action' do
             %i.size-4{ data: { lucide: 'user' } }
             = @my_team_member.decorate.full_name
+  .qa-feedback.mt-8.w-full.rounded-md.border.border-solid.border-lt-green.bg-lt-green-05.p-3.text-lt-green-dark
+    = t('.feedback')
+    = mail_to 'mischa@pia-planer.ch', t('.feedback_link'), class: 'qa-feedback-link lt-link font-bold'

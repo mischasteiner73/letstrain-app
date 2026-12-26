@@ -7,7 +7,7 @@ module Teams
     before_action :set_training_session, only: %i[edit update destroy]
 
     def index
-      authorize @season, :show?
+      authorize @season.training_sessions.new
       @training_sessions = @season.training_sessions.chronological
     end
 

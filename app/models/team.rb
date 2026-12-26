@@ -10,11 +10,14 @@ class Team < ApplicationRecord
   before_validation :initialize_url_identifier
   after_create :create_owner_member!
   after_create { TeamOptimizationRule.add_standard_rules(self) }
+  after_create_commit { AdminMailer.team_created(self).deliver_later }
 
   validates :name, presence: true
   validates :url_identifier, presence: true, uniqueness: true
 
-  scope :for_user, ->(user) { where(id: TeamMember.where(user:).select(:team_id)) }
+  scope :for_user, lambda { |user|
+    user.role_admin? ? all : where(id: TeamMember.where(user:).select(:team_id))
+  }
 
   # The running season, or else the next one that starts.
   def current_or_upcoming_season
@@ -33,8 +36,18 @@ class Team < ApplicationRecord
     user == other_user
   end
 
+  # Whether the user may change the team.
   def admin?(other_user)
     owner?(other_user) || team_members.role_admin.exists?(user: other_user)
+  end
+
+  # The support admins of the app (user role admin) can look at every team but not change it.
+  def viewer?(other_user)
+    other_user.role_admin? || member?(other_user)
+  end
+
+  def admin_viewer?(other_user)
+    other_user.role_admin? || admin?(other_user)
   end
 
   private

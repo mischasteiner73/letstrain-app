@@ -38,6 +38,17 @@ class OptimizationRunComponent < ViewComponent::Base
     t("optimization_run.levels.#{level}")
   end
 
+  # The solver stops at its time limit, so a running solve can show how long it still takes at most.
+  def countdown_ends_at
+    return unless run.running? && run.kind_solve? && run.started_at
+
+    run.started_at + Rails.configuration.x.optimizer.time_limit_seconds
+  end
+
+  def remaining_seconds
+    [(countdown_ends_at - Time.current).ceil, 0].max
+  end
+
   def show_evaluation?
     can_evaluate && run.finished?
   end
@@ -55,13 +66,22 @@ class OptimizationRunComponent < ViewComponent::Base
     session_dates[violation.training_session_id]
   end
 
-  # The facts of a rule with more info, e.g. who a pair of members met how often.
+  # The facts of a rule with more info, e.g. who a pair of members met how often or in which month.
   def detail_text(violation)
     details = violation.details
-    return if details['partnerId'].blank?
+    if details['partnerId'].present?
+      t('optimization_run.pair_details', partner: member_names[details['partnerId'].to_i], **target_details(details))
+    elsif details['month'].present?
+      t('optimization_run.month_details', month: month_name(details['month']), **target_details(details))
+    end
+  end
 
-    t('optimization_run.pair_details', partner: member_names[details['partnerId'].to_i],
-                                       value: details['value'], min: details['min'], max: details['max'])
+  def target_details(details)
+    { value: details['value'], min: details['min'], max: details['max'] }
+  end
+
+  def month_name(month)
+    I18n.l(Date.strptime(month, '%Y-%m'), format: '%B %Y')
   end
 
   def with_details?(group)
