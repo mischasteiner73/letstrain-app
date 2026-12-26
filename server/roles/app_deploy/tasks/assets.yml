@@ -1,0 +1,11 @@
+---
+
+- name: "Precompile assets"
+  shell: "~/.rbenv/shims/bundle exec rake assets:precompile"
+  args:
+    chdir: "/var/www/{{ instance.name }}/application"
+  remote_user: "{{ app_user }}"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"

@@ -1,0 +1,32 @@
+---
+- name: "Clone codebase"
+  git:
+    repo: "{{ git['repository'] }}"
+    dest: "/var/www/{{ instance.name }}/application"
+    version: "{{ prompted_deploy_branch }}"
+    update: no
+    accept_hostkey: yes
+  remote_user: "{{ app_user }}"
+  register: clone_codebase
+  when: playbook == "provision"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"
+
+- name: "Update codebase"
+  git:
+    repo: "{{ git['repository'] }}"
+    dest: "/var/www/{{ instance.name }}/application"
+    version: "{{ prompted_deploy_branch }}"
+    update: yes
+    force: yes
+    accept_hostkey: yes
+  notify:
+    - Restart Puma
+    - Restart solid_queue.service
+  remote_user: "{{ app_user }}"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"

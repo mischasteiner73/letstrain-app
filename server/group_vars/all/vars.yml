@@ -1,0 +1,21 @@
+---
+ip_address: "{{ ansible_env['SSH_CONNECTION'].split(' ')[2] }}"
+app_user: letstrain
+git:
+  repository: "git@github.com:mischasteiner73/letstrain-app.git"
+  branch: "main"
+private_key_butler: "{{ vault_private_key_deploy }}"
+
+authorized_keys:
+  letstrain: |
+    ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDll0jkjFb1A4KvQ2K8COdfmBfRZy3WbyVYYcwTFYFsPbWsqOnIu7uCD2/t36QYrYwmt6U3i3D62B5UN31Pc0wuTiR4Q7hl2+2ceQhm85tYnNPo5XDyRnK2XUPInZXuTjULSiWPSasba1nTF/DIhL/7br4oxBL1/xpp+P5IrPS6HdCEU2i02h/Y2Xfn7B7zQnBdNX9jQwf51mQEd3SaPUMAnv32KDR6mhkUKDsgXALU+2dLiH9VjPKACP5GvUqKA+payqquMJW4LfmbTkCIhM2kvpWf7qo0Br5RpzZjVjXY8bKz5ZR7vVXag+BNvlEzYOz/jYxXv67tgwMDkuXrBrxhdmjqSepbBYE1g6HaZuuX0pt4G0GvdA3oACPE6VPOJavkMJbpnJ8F3q2mdwkLRaIIDHuTo92y4WUWel3l+NdFp5E+D0RiNJuzcfJa4lP45wLO5Z7ZM4zYzQI/AVKVfXKqmp/RWRnXveL35PBFrZWod0gTr+GoQb+1lgbCDEJSkEU= mischa@tuxli
+
+public_keys:
+  letstrain: |
+    ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKOjJJnzt+zLvvP2f8S16+hLlC5W1rdEAKX3G4n9ZkCm letstrain-deploy
+
+ruby_version: "{{ lookup('file', '../.ruby-version') }}"
+
+# role geerlingguy.nodejs
+# renovate: datasource=node-version depName=node
+nodejs_version: "22.x"

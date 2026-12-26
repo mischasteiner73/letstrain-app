@@ -15,3 +15,6 @@
 # Ignore key files for decrypting credentials and more.
 /config/credentials/*.key
 
+# Ansible vault password
+/.vault_pass
+

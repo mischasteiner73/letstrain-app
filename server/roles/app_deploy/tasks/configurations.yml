@@ -1,0 +1,19 @@
+---
+- name: "Configure logrotate"
+  template:
+    src: "configurations/logrotate.j2"
+    dest: "/etc/logrotate.d/{{ instance.name }}"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"
+
+- name: "Copy sudoers configuration"
+  template:
+    src: "configurations/sudoers.j2"
+    dest: "/etc/sudoers.d/{{ instance.name }}"
+  when: playbook == "provision"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"

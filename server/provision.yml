@@ -1,0 +1,38 @@
+---
+- hosts: "{{ prompted_environment }}"
+  remote_user: root
+  vars:
+    playbook: "provision"
+
+  vars_prompt:
+    - name: "prompted_environment"
+      prompt: "Which environment would you like to provision"
+      private: no
+      default: "production"
+    - name: "prompted_deploy_branch"
+      prompt: "Branch to deploy"
+      default: main
+      private: no
+
+  roles:
+    - role: swap
+      tags: swap
+    - role: app_user
+      tags: app_user
+    - role: base
+      tags: base
+    - role: cron
+      tags: cron
+    - role: timezone
+      tags: timezone
+    - role: caddy
+      tags: caddy
+    - role: geerlingguy.nodejs
+      tags: nodejs
+    - role: ruby
+      tags: ruby
+    - role: postgresql
+      tags: postgresql
+    - role: java
+      tags: java
+    - role: app_deploy

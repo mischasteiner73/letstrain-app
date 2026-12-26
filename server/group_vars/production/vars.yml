@@ -1,0 +1,17 @@
+---
+app_instances:
+  - base_url: "letstrain.mischasteiner.ch"
+    database_host: localhost
+    database_name: "letstrain-production"
+    database_password: "{{ vault_app_database_password }}"
+    database_pool: 10
+    database_username: letstrain
+    domain: "letstrain.mischasteiner.ch"
+    name: "letstrain-production"
+    master_key: "{{ vault_app_master_key }}"
+    rails_env: "production"
+
+swap_file_size_in_gb: "2"
+
+# role postgres
+postgres_version: 18

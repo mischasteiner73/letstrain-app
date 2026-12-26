@@ -1,0 +1,44 @@
+---
+- name: "Install required dependencies"
+  apt:
+    pkg:
+      - "ca-certificates"
+      - "curl"
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: "Add PostgreSQL repository"
+  deb822_repository:
+    name: "postgres"
+    types: "deb"
+    uris: "https://{{ (ansible_distribution_release == 'bullseye') | ternary('apt-archive', 'apt') }}.postgresql.org/pub/repos/apt"
+    suites: [ "{{ ansible_distribution_release }}-pgdg" ]
+    components: [ "main" ]
+    signed_by: "https://www.postgresql.org/media/keys/ACCC4CF8.asc"
+    state: "present"
+    enabled: yes
+  register: postgres_repo
+
+- name: "Install PostgreSQL (and other dependencies)"
+  apt:
+    pkg:
+      - "postgresql-{{ postgres_version }}"
+      - "postgresql-client-{{ postgres_version }}"
+      - "python3-psycopg2"
+      - "libpq-dev"
+    update_cache: "{{ postgres_repo.changed }}"
+    state: "present"
+
+- name: "Copy the .pgpass file"
+  template:
+    src: "pgpass.j2"
+    dest: "~{{ app_user }}/.pgpass"
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: "0600"
+
+- name: "Start and enable PostgreSQL service"
+  systemd:
+    name: "postgresql"
+    state: "started"
+    enabled: yes

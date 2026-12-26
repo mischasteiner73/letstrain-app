@@ -1,0 +1,19 @@
+---
+- hosts: "{{ prompted_environment }}"
+  remote_user: "{{ app_user }}"
+  gather_facts: no
+  vars:
+    playbook: "deploy"
+
+  vars_prompt:
+    - name: "prompted_environment"
+      prompt: "Which environment would you like to deploy"
+      default: "production"
+      private: no
+    - name: "prompted_deploy_branch"
+      prompt: "Branch to deploy (default main)"
+      default: "main"
+      private: no
+
+  roles:
+    - role: app_deploy

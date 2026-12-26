@@ -1,0 +1,53 @@
+---
+- name: "Create the database user"
+  postgresql_user:
+    name: "{{ instance.database_username }}"
+    password: "{{ instance.database_password }}"
+    state: "present"
+  become_user: "postgres"
+  become: yes
+  when: playbook == "provision"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"
+
+- name: "Create the app database (cold deploy only)"
+  postgresql_db:
+    name: "{{ instance.database_name }}"
+    owner: "{{ instance.database_username }}"
+    state: present
+  become_user: "postgres"
+  become: yes
+  when: playbook == "provision"
+  register: database_creation_result
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"
+
+# if, for some reason, the database creation returns changed but the database is not created
+# Rails will yield an error message about executing a destructive action without a confirmation
+- name: "Load database schema (cold deploy only)"
+  shell: ~/.rbenv/shims/bundle exec rake db:schema:load
+  args:
+    chdir: "/var/www/{{ instance.name }}/application"
+  remote_user: "{{ app_user }}"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    index_var: index
+    label: "{{ instance.name }}"
+  when:
+    - playbook == "provision"
+    - database_creation_result.results[index].changed
+
+- name: "Migrate database"
+  command: "~/.rbenv/shims/bundle exec rake db:migrate"
+  args:
+    chdir: "/var/www/{{ instance.name }}/application"
+  remote_user: "{{ app_user }}"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"

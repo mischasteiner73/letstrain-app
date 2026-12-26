@@ -1,0 +1,84 @@
+---
+- name: "Remove puma config symlink from applications folder"
+  file:
+    path: "/var/www/{{ instance.name }}/application/config/puma_conf.rb"
+    state: absent
+  remote_user: "{{ app_user }}"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"
+
+- name: "Copy puma configuration"
+  template:
+    src: "puma/puma_conf.rb.j2"
+    dest: "/var/www/{{ instance.name }}/shared/config/puma_conf.rb"
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+  notify: Restart Puma
+  remote_user: "{{ app_user }}"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"
+
+- name: "Symlink puma config to shared file"
+  file:
+    src: "/var/www/{{ instance.name }}/shared/config/puma_conf.rb"
+    dest: "/var/www/{{ instance.name }}/application/config/puma_conf.rb"
+    state: link
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    force: yes
+  remote_user: "{{ app_user }}"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"
+
+- name: "Install Puma service"
+  template:
+    src: "puma/puma.{{ item[0] }}.j2"
+    dest: "/etc/systemd/system/{{ item[1].name }}-puma.{{ item[0] }}"
+    mode: "0755"
+  when: playbook == "provision"
+  become: yes
+  loop: "{{ ['service', 'socket'] | product(app_instances) | list }}"
+  loop_control:
+    label: "{{ item[1].name }} - puma {{ item[0] }}"
+
+- name: "Enable and start Puma"
+  service:
+    name: "{{ item[1].name }}-puma.{{ item[0] }}"
+    state: "started"
+    enabled: "yes"
+  when: playbook == "provision"
+  become: yes
+  loop: "{{ ['service', 'socket'] | product(app_instances) | list }}"
+  loop_control:
+    label: "{{ item[1].name }} - puma {{ item[0] }}"
+
+- name: "Add puma sudoers permissions for butler"
+  lineinfile:
+    dest: "/etc/sudoers.d/{{ item[1].name }}"
+    line: "{{ app_user }} ALL= (root) NOPASSWD: /bin/systemctl restart {{ item[1].name }}-puma.{{ item[0] }}, /bin/systemctl stop {{ item[1].name }}-puma.{{ item[0] }}, /bin/systemctl start {{ item[1].name }}-puma.{{ item[0] }}"
+    regexp: "puma.{{ item[0] }}"
+    state: "present"
+  when: playbook == "provision"
+  become: yes
+  loop: "{{ ['service', 'socket'] | product(app_instances) | list }}"
+  loop_control:
+    label: "{{ item[1].name }} - puma {{ item[0] }}"
+
+- name: "Install restart cron for app"
+  become: true
+  cron:
+    name: "restart puma for {{ instance.name }}"
+    hour: "5"
+    minute: "0"
+    job: "systemctl restart {{ instance.name }}-puma.service"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"
+  when: playbook == "provision"

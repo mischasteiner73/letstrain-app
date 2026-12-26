@@ -1,0 +1,9 @@
+---
+- name: "Create master key"
+  copy:
+    dest: "/var/www/{{ instance.name }}/application/config/credentials/{{ instance.rails_env }}.key"
+    content: "{{ instance.master_key }}"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"

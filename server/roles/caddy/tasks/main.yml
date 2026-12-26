@@ -1,0 +1,37 @@
+- name: Ensure apt-transport-https is present
+  apt:
+    pkg: "apt-transport-https"
+    state: "present"
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: "Add Caddy repository"
+  ansible.builtin.deb822_repository:
+    name: "caddy"
+    types:
+      - deb
+      - deb-src
+    uris: "https://dl.cloudsmith.io/public/caddy/stable/deb/debian"
+    suites: "any-version"
+    components: "main"
+    signed_by: "https://dl.cloudsmith.io/public/caddy/stable/gpg.key"
+    state: "present"
+
+- name: "Install Caddy"
+  apt:
+    pkg: "caddy"
+    state: "present"
+    update_cache: yes
+
+- name: "Enable and start Caddy"
+  systemd:
+    name: "caddy"
+    enabled: yes
+    state: "started"
+
+- name: Copy Caddyfile
+  template:
+    src: "Caddyfile.j2"
+    dest: "/etc/caddy/Caddyfile"
+  notify:
+    - Restart Caddy

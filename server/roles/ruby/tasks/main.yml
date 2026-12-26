@@ -1,0 +1,70 @@
+---
+- name: Install rbenv for {{ app_user }}
+  git: repo=https://github.com/rbenv/rbenv.git dest=~{{ app_user }}/.rbenv accept_hostkey=yes update=no
+  become: yes
+  become_user: "{{ app_user }}"
+
+- name: Install rbenv plugins for {{ app_user }}
+  git:
+    repo: "https://github.com/rbenv/{{ item.name }}.git"
+    dest: "~{{ app_user }}/.rbenv/plugins/{{ item.name }}"
+    accept_hostkey: yes
+    version: "{{ item.version }}"
+    update: yes
+  with_items:
+    - name: "ruby-build"
+      version: "{{ ruby_rbenv_ruby_build_version }}"
+    - name: "rbenv-vars"
+      version: "master"
+  become: yes
+  become_user: "{{ app_user }}"
+
+- name: Install rbenv loader
+  copy: src=rbenv.sh dest=/etc/profile.d/rbenv_{{ app_user }}.sh
+
+- name: Install dependencies for compiling Ruby
+  apt:
+    pkg:
+      - "build-essential"
+      - "g++"
+      - "gcc"
+      - "libffi-dev"
+      - "libyaml-0-2"
+      - "libyaml-dev"
+      - "make"
+      - "openssl"
+      - "libssl-dev"
+      - "libreadline8"
+      - "libreadline-dev"
+      - "libbz2-1.0"
+      - "libbz2-dev"
+      - "zlib1g-dev"
+      - "libjemalloc-dev"
+      - "libvips-dev"
+    state: present
+
+- name: Install Ruby {{ ruby_version }} for {{ app_user }}
+  shell: ~{{ app_user }}/.rbenv/bin/rbenv install {{ ruby_version }}
+  args:
+    creates: ~{{ app_user }}/.rbenv/versions/{{ ruby_version }}
+    executable: /bin/bash
+  become: yes
+  become_user: "{{ app_user }}"
+  environment:
+    RUBY_CONFIGURE_OPTS: --with-jemalloc
+    # /tmp is a small tmpfs on Debian 13, which is too small for the Ruby build
+    TMPDIR: /var/tmp
+
+- name: Set global Ruby {{ ruby_version }}
+  copy: dest=~{{ app_user }}/.rbenv/version content={{ ruby_version }} owner={{ app_user }} group={{ app_user }}
+
+- name: Install patch command for Bundler
+  apt: pkg=patch state=present
+
+- name: Install Bundler
+  command: ~{{ app_user }}/.rbenv/shims/gem install bundler
+    creates=~{{ app_user }}/.rbenv/versions/{{ ruby_version }}/bin/bundle
+  environment:
+    RBENV_VERSION: "{{ ruby_version }}"
+  become: yes
+  become_user: "{{ app_user }}"

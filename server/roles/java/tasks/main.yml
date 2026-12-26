@@ -1,0 +1,7 @@
+---
+- name: Install Java 21 (runs the optimizer jar)
+  apt:
+    name: openjdk-21-jre-headless
+    update_cache: yes
+    cache_valid_time: 3600
+    state: present

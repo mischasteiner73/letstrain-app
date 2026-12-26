@@ -1,0 +1,17 @@
+app_directory_structure:
+  - application
+  - shared
+  - shared/config
+  - shared/log
+  - shared/log/archive
+  - shared/pids
+  - shared/tmp
+  - shared/tmp/cache
+  - shared/public/system
+  - shared/sockets
+  - shared/storage
+
+app_files_and_folder_to_symlink:
+  - config/database.yml
+  - log
+  - storage

@@ -1,0 +1,18 @@
+{
+  admin off
+}
+
+{% for app_instance in app_instances %}
+{{ app_instance.base_url }} {
+  root * /var/www/{{ app_instance.name }}/application/public
+
+  encode zstd gzip
+
+  @is-file file
+  handle @is-file {
+    file_server
+  }
+
+  reverse_proxy unix//var/www/{{ app_instance.name }}/shared/sockets/puma.sock
+}
+{% endfor %}

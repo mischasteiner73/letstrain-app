@@ -1,0 +1,26 @@
+---
+- name: Test for swap partition
+  shell: 'swapon -s | grep -E "^/"'
+  changed_when: false
+  failed_when: false
+  register: swap_exists
+
+- name: Create swapfile
+  shell: "fallocate -l {{swap_file_size_in_gb}}G /var/swap.img"
+  when: swap_exists.rc != 0
+
+- name: Set swapfile permissions
+  file: path=/var/swap.img owner=root group=root mode=0600
+  when: swap_exists.rc != 0
+
+- name: Prepare swapfile
+  shell: mkswap /var/swap.img
+  when: swap_exists.rc != 0
+
+- name: Enable swap
+  shell: swapon /var/swap.img
+  when: swap_exists.rc != 0
+
+- name: Add swapfile
+  when: swap_exists.rc != 0
+  lineinfile: dest=/etc/fstab regexp="^/swap.img" state=present line="/var/swap.img       none    swap    sw      0       0"

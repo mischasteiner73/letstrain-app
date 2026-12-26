@@ -1,0 +1,36 @@
+---
+- name: "Remove files and directories to be symlinked"
+  file:
+    path: "/var/www/{{ item[1].name }}/application/{{ item[0] }}"
+    state: absent
+    force: yes
+  remote_user: "{{ app_user }}"
+  loop: "{{ app_files_and_folder_to_symlink | product(app_instances) | list }}"
+  loop_control:
+    label: "{{ item[1].name }}/{{ item[0] }}"
+
+- name: "Copy database configuration"
+  template:
+    src: "share_directory/database.yml.j2"
+    dest: "/var/www/{{ instance.name }}/shared/config/database.yml"
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: 0600
+  remote_user: "{{ app_user }}"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"
+
+- name: "Symlink shared files and directories"
+  file:
+    src: "/var/www/{{ item[1].name }}/shared/{{ item[0] }}"
+    dest: "/var/www/{{ item[1].name }}/application/{{ item[0] }}"
+    state: link
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    force: yes
+  remote_user: "{{ app_user }}"
+  loop: "{{ app_files_and_folder_to_symlink | product(app_instances) | list }}"
+  loop_control:
+    label: "{{ item[1].name }}/{{ item[0] }}"

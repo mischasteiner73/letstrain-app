@@ -1,0 +1,10 @@
+---
+- name: "npm install"
+  remote_user: "{{ app_user }}"
+  shell: "npm install"
+  args:
+    chdir: "/var/www/{{ instance.name }}/application"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"

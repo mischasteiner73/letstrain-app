@@ -1,0 +1,30 @@
+rails_env = ENV['RAILS_ENV'] || 'development'
+return if 'development' == rails_env
+
+preload_app!
+
+workers 2
+threads 2, 12
+
+root_dir = "/var/www/{{ instance.name }}/application"
+
+rackup "#{root_dir}/config.ru"
+environment rails_env
+
+base_dir = "/var/www/{{ instance.name }}/shared"
+
+pidfile "#{base_dir}/pids/puma.pid"
+state_path "#{base_dir}/pids/puma.state"
+bind "unix://#{base_dir}/sockets/puma.sock"
+
+stdout_redirect "#{root_dir}/log/puma_access.log", "#{root_dir}/log/puma_error.log", true
+
+on_worker_boot do
+  ActiveSupport.on_load(:active_record) do
+    ActiveRecord::Base.establish_connection
+  end
+end
+
+before_fork do
+  ActiveRecord::Base.connection_pool.disconnect!
+end

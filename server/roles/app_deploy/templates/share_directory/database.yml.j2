@@ -1,0 +1,8 @@
+{{ instance.rails_env }}:
+  adapter: "postgresql"
+  encoding: "unicode"
+  pool: {{ instance.database_pool }}
+  database: "{{ instance.database_name }}"
+  username: "{{ instance.database_username }}"
+  password: "{{ instance.database_password }}"
+  host: "{{ instance.database_host }}"

@@ -1,0 +1,28 @@
+---
+
+- name: "Check bundle"
+  command: "~/.rbenv/shims/bundle check"
+  args:
+    chdir: "/var/www/{{ instance.name }}/application"
+  remote_user: "{{ app_user }}"
+  changed_when: false
+  failed_when: false
+  register: check_bundle
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"
+
+- name: "Install bundle"
+  shell: |
+    ~/.rbenv/shims/bundle config set without 'development test'
+    ~/.rbenv/shims/bundle install
+  args:
+    chdir: "/var/www/{{ instance.name }}/application"
+  remote_user: "{{ app_user }}"
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    index_var: index
+    label: "{{ instance.name }}"
+  when: check_bundle.results[index].rc != 0

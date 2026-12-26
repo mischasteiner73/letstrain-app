@@ -1,0 +1,11 @@
+/var/www/{{ instance.name }}/shared/log/*.log {
+  daily
+  rotate 7
+  dateext
+  missingok
+  copytruncate
+  olddir /var/www/{{ instance.name }}/shared/log/archive
+  delaycompress
+  compress
+  size 100M
+}

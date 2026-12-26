@@ -1,0 +1,6 @@
+---
+- name: Install base packages
+  apt:
+    pkg: ['vim', 'curl', 'git', 'htop', 'tree', 'psmisc', 'locate', 'ncdu', 'acpid', 'build-essential', 'lsof', 'zip', 'python3-passlib']
+    state: "present"
+    update_cache: yes

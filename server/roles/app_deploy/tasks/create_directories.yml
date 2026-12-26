@@ -1,0 +1,23 @@
+---
+- name: "Create base directory"
+  file:
+    path: "/var/www/{{ instance.name }}"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: 0755
+  loop: "{{ app_instances }}"
+  loop_control:
+    loop_var: instance
+    label: "{{ instance.name }}"
+
+- name: "Create directory structure"
+  file:
+    path: "/var/www/{{ item[1].name }}/{{ item[0] }}"
+    state: directory
+    owner: "{{ app_user }}"
+    group: "{{ app_user }}"
+    mode: 0755
+  loop: "{{ app_directory_structure | product(app_instances) | list }}"
+  loop_control:
+    label: "{{ item[1].name }}/{{ item[0] }}"

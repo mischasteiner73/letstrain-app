@@ -1,0 +1,4 @@
+
+Defaults: {{ app_user }} !requiretty
+Defaults: {{ app_user }} env_reset
+Defaults: {{ app_user }} env_keep += "RAILS_ENV SECRET_KEY_BASE"

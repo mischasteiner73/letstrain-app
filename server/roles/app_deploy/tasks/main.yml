@@ -1,0 +1,44 @@
+---
+- name: "Run create_directories.yml"
+  import_tasks: "create_directories.yml"
+  when: playbook == "provision"
+  become: yes
+
+- name: "Run code.yml"
+  import_tasks: "code.yml"
+
+- name: "Run environment.yml"
+  import_tasks: "environment.yml"
+  when: playbook == "provision"
+  become: yes
+
+- name: "Run configurations.yml"
+  import_tasks: "configurations.yml"
+  become: yes
+  when: playbook == "provision"
+
+- name: "Run share_directory.yml"
+  import_tasks: "share_directory.yml"
+- name: "Run master_key.yml"
+  import_tasks: "master_key.yml"
+- name: "Run bundle.yml"
+  import_tasks: "bundle.yml"
+- name: "Run database.yml"
+  import_tasks: "database.yml"
+- name: "Run npm.yml"
+  import_tasks: "npm.yml"
+- name: "Run assets.yml"
+  import_tasks: "assets.yml"
+
+- name: "Run puma.yml"
+  import_tasks: "puma.yml"
+
+- name: "Run solid_queue.yml"
+  import_tasks: "solid_queue.yml"
+  when: playbook == "provision"
+
+- name: "Reload systemd"
+  ansible.builtin.systemd_service:
+    daemon_reload: true
+  become: true
+  when: playbook == "provision"

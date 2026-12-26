@@ -1,0 +1,6 @@
+---
+
+- name: "Install cron"
+  apt:
+    pkg: "cron"
+    state: "present"

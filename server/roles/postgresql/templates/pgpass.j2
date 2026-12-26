@@ -1,0 +1,5 @@
+# hostname:port:database:username:password
+{% for app_instance in app_instances %}
+127.0.0.1:5432:{{ app_instance.database_name }}:{{ app_instance.database_username }}:{{ app_instance.database_password }}
+localhost:5432:{{ app_instance.database_name }}:{{ app_instance.database_username }}:{{ app_instance.database_password }}
+{% endfor %}

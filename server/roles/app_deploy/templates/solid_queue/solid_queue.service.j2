@@ -1,0 +1,16 @@
+[Unit]
+Description=SolidQueue Supervisor
+After=network.target
+
+[Service]
+Type=simple
+User={{ app_user }}
+Group={{ app_user }}
+WorkingDirectory=/var/www/{{ instance.name }}/application
+Environment="RAILS_ENV={{ instance.rails_env }}"
+ExecStart=/home/{{ app_user }}/.rbenv/shims/bundle exec bin/jobs
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
