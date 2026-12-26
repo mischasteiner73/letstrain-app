@@ -24,8 +24,8 @@ en:
   activerecord:
     attributes:
       team_optimization_rule:
-        level: Kind
-        weight: Weight
+        level: Constraint type
+        weight: Penalty points
         tolerance: Tolerance
       user:
         firstname: First name
@@ -260,12 +260,27 @@ en:
         description: Description
       table:
         rule: Rule
+        description: Description
         inactive: Inactive
         select: Activate
         deselect: Deactivate
-      edit:
-        weight_hint: "Between %{min} and %{max}"
-        tolerance_hint: Allowed deviation from the expected value, 0 is the strictest.
+      page_help:
+        title: Optimization rules
+        text: "The rules decide how the plan for a season is calculated. The optimizer distributes the people over the trainings so that the rules are met as well as possible."
+        types_title: "Hard and soft"
+        hard: "Hard: This rule must never be broken. Before letstrain breaks a hard rule, it leaves a training spot empty. For example when too many people are blocked on one training day."
+        soft: "Soft: This rule may be broken if there is no other way, but every violation costs penalty points. The optimizer looks for the plan with the fewest penalty points."
+        penalty_title: Penalty points
+        penalty: "The higher the penalty points of a soft rule, the more important it is. If two soft rules contradict each other, the one with the higher penalty points is more likely to be met."
+        recommendation_title: Recommendation
+        recommendation: "At first, leave the rules as they are. The defaults fit most teams. Only change something if the plan does not match your wishes. You can reset everything with \"All to default\" at any time."
+      tolerance_help:
+        title: Tolerance
+        text: "The tolerance says how many meetings more or less than expected a pair may have before it is reported."
+        strict: "0: Everyone meets as equally often as possible (strict)."
+        slightly_generous: "1: Slightly more generous."
+        generous: "2: Generous, only clear deviations are reported."
+        long_seasons: "Higher values only make sense for very long seasons, otherwise almost nothing is reported."
     seasons:
       table:
         range: Period

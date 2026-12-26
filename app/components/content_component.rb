@@ -3,16 +3,21 @@
 class ContentComponent < ViewComponent::Base
   renders_one :actions_section, 'Content::ActionMenuComponent'
 
-  def initialize(title:, page_icon: nil, layout: :medium)
+  def initialize(title:, page_icon: nil, has_help_text: false, layout: :medium)
     super()
     @title = title
     @page_icon = page_icon
+    @has_help_text = has_help_text
     @layout = layout
   end
 
   private
 
-  attr_reader :title, :page_icon, :layout
+  attr_reader :title, :page_icon, :has_help_text, :layout
+
+  def help_text?
+    has_help_text
+  end
 
   def wrapper_class
     case layout

@@ -56,7 +56,7 @@ module Navigation
     end
 
     def season_node
-      detail_node(season.name, team_season_path(team, season), season_tabs)
+      detail_node(season.name, team_season_path(team, season), 'teams/seasons', season_tabs)
     end
 
     def rules_node
@@ -111,7 +111,7 @@ module Navigation
                      list_label: label, tab_label: list_label, tabs: [])
       node = Item.new(label:, active: controller_path == controller)
       node << list_node(list_label, list_path, controller, record, tab_label:)
-      node << detail_node(record_label, record_path, tabs) if record
+      node << detail_node(record_label, record_path, controller, tabs) if record
       node
     end
 
@@ -121,9 +121,9 @@ module Navigation
       Item.new(label:, path:, active:, access:) << Item.new(label: tab_label, path:, active:)
     end
 
-    def detail_node(label, path, tabs)
-      detail_active = tabs.none?(&:active?)
-      node = Item.new(label:, path:, active: true)
+    def detail_node(label, path, controller, tabs)
+      detail_active = controller_path == controller && tabs.none?(&:active?)
+      node = Item.new(label:, path:)
       node << Item.new(label: I18n.t('navigation.detail'), path:, active: detail_active)
       tabs.each { |tab| node << tab }
       node

@@ -1,12 +1,13 @@
-= render TableSkeletonComponent.new(desktop_columns: 4, column_sizing: :fixed) do |table|
+= render TableSkeletonComponent.new(desktop_columns: 5, column_sizing: :fixed) do |table|
   - table.with_header_content do
     .font-bold= t('teams.team_optimization_rules.table.rule')
+    .font-bold= t('teams.team_optimization_rules.table.description')
     .font-bold= TeamOptimizationRule.human_attribute_name(:level)
     .font-bold= TeamOptimizationRule.human_attribute_name(:weight)
 
   - optimization_rules.each do |optimization_rule|
     - team_rule = team_optimization_rules[optimization_rule.id]
-    - table.with_row(desktop_columns: 4, additional_classes: "qa-rule-row #{'opacity-60' unless team_rule}") do |row|
+    - table.with_row(desktop_columns: 5, additional_classes: "qa-rule-row #{'opacity-60' unless team_rule}") do |row|
       - row.with_content_area do
         .font-bold
           - if team_rule

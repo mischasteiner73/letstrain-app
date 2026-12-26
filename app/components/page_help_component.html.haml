@@ -1,0 +1,10 @@
+%dialog#page-help-modal.lt-dialog.border.border-lt-gray-20.rounded-lg.mx-auto{ class: 'max-w-[720px]', closedby: 'any' }
+  .flex.justify-between.border-b.border-lt-gray-20.items-center
+    .font-roboto-slab.text-xl.font-bold.text-lt-clay.p-4= title
+
+    %form.cursor-pointer.text-lt-gray-50.size-6.m-4.hover:text-lt-black{ method: 'dialog' }
+      %button
+        %i{ 'data-lucide': 'x' }
+
+  .page-help.content.p-4
+    = content

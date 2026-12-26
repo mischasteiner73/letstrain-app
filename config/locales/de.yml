@@ -24,8 +24,8 @@ de:
   activerecord:
     attributes:
       team_optimization_rule:
-        level: Art
-        weight: Gewicht
+        level: Einschränkungstyp
+        weight: Strafpunkte
         tolerance: Toleranz
       user:
         firstname: Vorname
@@ -263,12 +263,27 @@ de:
         description: Beschreibung
       table:
         rule: Regel
+        description: Beschreibung
         inactive: Inaktiv
         select: Aktivieren
         deselect: Deaktivieren
-      edit:
-        weight_hint: "Zwischen %{min} und %{max}"
-        tolerance_hint: Erlaubte Abweichung vom Erwartungswert, 0 ist am strengsten.
+      page_help:
+        title: Optimierungsregeln
+        text: "Die Regeln bestimmen, wie der Plan für eine Saison berechnet wird. Der Optimierer verteilt die Personen so auf die Trainings, dass die Regeln möglichst gut eingehalten werden."
+        types_title: "Hart und Weich"
+        hard: "Hart: Diese Regel darf nie verletzt werden. Bevor letstrain eine harte Regel verletzt, lässt sie einen Trainingsplatz frei. Zum Beispiel bei zu vielen Sperrdaten an einem Trainingstag."
+        soft: "Weich: Diese Regel darf im Notfall verletzt werden, jede Verletzung kostet aber Strafpunkte. Der Optimierer sucht den Plan mit den wenigsten Strafpunkten."
+        penalty_title: Strafpunkte
+        penalty: "Je höher die Strafpunkte einer weichen Regel sind, desto wichtiger ist sie. Wenn sich zwei weiche Regeln widersprechen, wird die mit den höheren Strafpunkten eher eingehalten."
+        recommendation_title: Empfehlung
+        recommendation: "Lass die Regeln am Anfang so, wie sie sind. Die Standardwerte passen für die meisten Teams. Ändere erst etwas, wenn der Plan nicht zu deinen Wünschen passt. Mit «Alle auf Standard» kannst du jederzeit zurücksetzen."
+      tolerance_help:
+        title: Toleranz
+        text: "Die Toleranz sagt, wie viele Begegnungen ein Paar mehr oder weniger als erwartet haben darf, bevor es gemeldet wird."
+        strict: "0: Alle treffen sich möglichst gleich oft (streng)."
+        slightly_generous: "1: Etwas grosszügiger."
+        generous: "2: Grosszügig, es wird nur bei deutlichen Abweichungen gemeldet."
+        long_seasons: "Höhere Werte lohnen sich erst bei sehr langen Saisons, sonst wird fast nie etwas gemeldet."
     seasons:
       table:
         range: Zeitraum

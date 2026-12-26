@@ -6,6 +6,10 @@
           .flex.items-center.justify-center.bg-lt-green-05.rounded-sm.aspect-square{ class: 'w-[32px] h-[32px]' }
             %i.text-lt-green{ 'data-lucide': page_icon, class: 'w-[24px]' }
         %h1.lt-h1= title
+        - if help_text?
+          .opacity-20.text-lt-clay.hover:opacity-60{ class: 'h-[20px]' }
+            %button.page-help-opener.print:hidden.cursor-pointer{ type: 'button' }
+              %i{ 'data-lucide': 'message-circle-question-mark' }
       .flex.flex-wrap.gap-x-3.print:hidden
         = actions_section
     .mt-8.print:mt-0.sm:px-5.pb-5.px-2

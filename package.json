@@ -37,6 +37,7 @@
     "react-redux": "^9.3.3",
     "react-router-dom": "^7.18.8",
     "tailwindcss": "^4.3.5",
+    "tippy.js": "^6.3.7",
     "tom-select": "^2.7.0"
   },
   "name": "letstrain",

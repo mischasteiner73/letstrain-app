@@ -20,6 +20,12 @@ module Navigation
       assert_empty first_level.first.children
     end
 
+    test 'team page with a season and a member does not activate planning or members' do
+      first_level = build(@team, 'teams', team_members(:carla_in_tennis_club), seasons(:winter)).children
+
+      assert_equal [true, false, false], first_level.map(&:active?)
+    end
+
     test 'members page has the same entry on second and third level' do
       members = build(@team, 'teams/team_members').children.second
       path = "/teams/#{@team.url_identifier}/team_members"

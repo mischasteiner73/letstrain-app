@@ -49,6 +49,14 @@ class TeamOptimizationRuleTest < ActiveSupport::TestCase
     assert_predicate team_optimization_rules(:tennis_club_play_with_everybody), :valid?
   end
 
+  test 'a tolerance is limited to 0 to 5' do
+    rule = team_optimization_rules(:tennis_club_play_with_everybody)
+
+    assert_predicate rule.tap { |r| r.tolerance = 5 }, :valid?
+    assert_not rule.tap { |r| r.tolerance = 6 }.valid?
+    assert_not rule.tap { |r| r.tolerance = -1 }.valid?
+  end
+
   test '#reset_to_default restores weight, level and tolerance' do
     rule = team_optimization_rules(:tennis_club_play_with_everybody)
     rule.assign_attributes(weight: 50, tolerance: 0)

@@ -6,6 +6,7 @@
 # See https://github.com/heartcombo/simple_form#custom-components to know
 # more about custom components.
 # Dir[Rails.root.join('lib/components/**/*.rb')].each { |f| require f }
+require Rails.root.join('lib/simple_form/help_component')
 #
 # Use this setup block to configure all options available in SimpleForm.
 SimpleForm.setup do |config|
@@ -23,7 +24,10 @@ SimpleForm.setup do |config|
     b.optional :min_max
     b.optional :readonly
     b.use :label, class: 'lt-form-label'
-    b.use :input, class: 'lt-form-field'
+    b.wrapper tag: :div, class: 'flex items-center gap-x-2' do |component|
+      component.use :input, class: 'lt-form-field'
+      component.optional :help
+    end
     b.use :hint, wrap_with: { tag: :span, class: :hint }
     b.use :error, wrap_with: { tag: :span, class: :error }
   end

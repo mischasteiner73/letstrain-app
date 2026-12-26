@@ -3,6 +3,7 @@
 # A rule that is switched on for a team, with the weight, level and tolerance the team chose.
 class TeamOptimizationRule < ApplicationRecord
   LEVELS = %w[hard soft].freeze
+  TOLERANCES = (0..5).to_a.freeze
 
   belongs_to :team
   belongs_to :optimization_rule
@@ -11,7 +12,7 @@ class TeamOptimizationRule < ApplicationRecord
 
   validates :level, inclusion: { in: LEVELS }
   validates :weight, numericality: { only_integer: true }
-  validates :tolerance, numericality: { only_integer: true, greater_than_or_equal_to: 0 }, allow_nil: true
+  validates :tolerance, inclusion: { in: TOLERANCES }, allow_nil: true
   validates :optimization_rule_id, uniqueness: { scope: :team_id }
   validate :weight_within_range
   validate :level_may_change

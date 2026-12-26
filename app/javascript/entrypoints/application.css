@@ -4,6 +4,7 @@
 @import "@fontsource/roboto-slab/800.css" layer(base);
 
 @import "tailwindcss";
+@import "tippy.js/dist/tippy.css" layer(base);
 @import "tom-select/dist/css/tom-select.min.css" layer(base);
 
 @source "../../views";
@@ -202,6 +203,30 @@
   }
   .lt-form-wrapper {
     @apply w-full sm:w-2/3;
+  }
+  .lt-dialog {
+    @apply m-auto;
+  }
+  .lt-dialog::backdrop {
+    @apply bg-lt-black/40;
+  }
+  .tippy-content:has(.help-tooltip-content) {
+    @apply rounded-sm border border-lt-gray-20 bg-lt-white text-lt-black;
+  }
+  .page-help.content,
+  .help-tooltip-content {
+    > h3 {
+      @apply pb-2 text-xl font-semibold wrap-anywhere text-lt-clay print:text-base;
+    }
+    > h4 {
+      @apply py-2 text-base font-semibold wrap-anywhere text-lt-clay;
+    }
+    > p {
+      @apply pb-2;
+    }
+    ul {
+      @apply list-disc space-y-1 pb-2 pl-6;
+    }
   }
   .lt-form-group-wrapper {
     @apply grid grid-cols-1 gap-x-9 gap-y-3 md:grid-cols-2;

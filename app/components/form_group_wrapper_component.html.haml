@@ -2,5 +2,7 @@
   - if title
     .flex.gap-x-2.border-b.border-b-solid.border-b-lt-gray-20.p-3
       %h2.text-base.font-semibold.text-lt-clay= title
+      - if help_template_id.present?
+        = render FieldHelpComponent.new(template_id: help_template_id)
   .p-3.lt-form-group-wrapper
     = content
