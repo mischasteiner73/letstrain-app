@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_26_110000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -321,6 +321,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_26_100000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "participants", null: false
+    t.decimal "price", precision: 8, scale: 2, default: "0.0", null: false
     t.index ["season_id", "starts_at"], name: "index_training_sessions_on_season_id_and_starts_at"
     t.index ["season_id"], name: "index_training_sessions_on_season_id"
   end

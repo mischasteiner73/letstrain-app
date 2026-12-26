@@ -60,7 +60,7 @@ module Teams
     end
 
     def training_session_params
-      params.expect(training_session: %i[starts_at ends_at participants repeat])
+      params.expect(training_session: %i[starts_at ends_at participants price repeat])
     end
   end
 end

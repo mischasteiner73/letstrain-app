@@ -7,6 +7,7 @@ module Teams
 
     def show
       @statistics = ::Seasons::MeetingStatistics.new(@season)
+      @costs = ::Seasons::CostStatistics.new(@season)
     end
 
     private

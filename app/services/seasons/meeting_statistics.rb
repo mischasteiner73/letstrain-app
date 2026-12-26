@@ -24,10 +24,6 @@ module Seasons
       played[member.id] || 0
     end
 
-    def never_met_with(member)
-      members.reject { |other| other == member || meetings(member, other).positive? }
-    end
-
     def summary
       values = members.combination(2).map { |member, other| meetings(member, other) }
       return Summary.new(never_met: 0, minimum: 0, maximum: 0, average: 0.0) if values.empty?

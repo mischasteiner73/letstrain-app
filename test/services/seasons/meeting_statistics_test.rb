@@ -22,10 +22,9 @@ module Seasons
       assert_equal 0, @statistics.meetings(@boris, @carla)
     end
 
-    test '#sessions_played and #never_met_with, count per member' do
+    test '#sessions_played, counts the trainings per member' do
       assert_equal 2, @statistics.sessions_played(@anna)
       assert_equal 1, @statistics.sessions_played(@boris)
-      assert_equal [@carla], @statistics.never_met_with(@boris)
     end
 
     test '#summary, aggregates over all pairs of assigned members' do

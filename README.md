@@ -57,8 +57,19 @@ Ansible, from `server/` (provisioning and deploy):
 
 Both need `.vault_pass`. Secrets live in `config/credentials/production.yml.enc`. Mail is sent through Mailgun.
 
+SSH to the server (as the app user):
+
+```
+ssh letstrain@letstrain.mischasteiner.ch
+```
+
 ## Optimizer
 
-The plan is calculated by the jar in `lib/optimization/letstrain-optimizer.jar` (needs Java 21 on the server). To update it,
-build the optimizer project with `mvn package` and copy `target/letstrain-optimizer-<version>-jar-with-dependencies.jar` over it.
+The plan is calculated by the jar in `lib/optimization/letstrain-optimizer.jar` (needs Java 21 on the server). The jar is
+tracked in git and reaches the server with a normal deploy. To release a new optimizer version:
+
+1. Build the optimizer project with `mvn package`.
+2. Copy `target/letstrain-optimizer-<version>-jar-with-dependencies.jar` over `lib/optimization/letstrain-optimizer.jar`.
+3. Commit and push the jar, then run `./app_deploy.sh`.
+
 `OPTIMIZER_JAR` overrides the path, `OPTIMIZER_TIME_LIMIT` sets the solver seconds (default 60).

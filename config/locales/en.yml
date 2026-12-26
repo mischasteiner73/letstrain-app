@@ -67,6 +67,7 @@ en:
         starts_at: Starts at
         ends_at: Ends at
         participants: Participants
+        price: Price (CHF)
         repeat: Repeat
         repeats:
           single: Single session
@@ -445,11 +446,10 @@ en:
         maximum: Most meetings of a pair
         average: Average per pair
         matrix: Who plays with whom, and how often
-        members: Per member
+        costs: Costs per member
         sessions_played: Trainings
-        met: Partners met
-        never_met_with: Never together with
-        none: –
+        cost: Costs
+        total: Total
     optimization_runs:
       create:
         started: The calculation has started.

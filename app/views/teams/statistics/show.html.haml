@@ -30,15 +30,21 @@
                     - shade = count.zero? ? 'bg-lt-clay/25 font-bold' : (count > summary.average ? 'bg-lt-green/25' : '')
                     %td.qa-meeting-cell.border.border-solid.border-lt-gray-20.px-2.py-1.text-center{ class: shade, data: { rows: row_member.id, columns: column_member.id } }= count
 
-    = render CardComponent.new(title: t('.members'), additional_classes: 'w-full') do |card|
-      - members.each do |member|
-        - card.with_section do
-          .qa-member-statistics{ data: { member_id: member.id } }
-            .font-bold= member.decorate.full_name
-            .text-sm
-              = "#{t('.sessions_played')}: #{@statistics.sessions_played(member)}"
-              = " · #{t('.met')}: #{members.size - 1 - @statistics.never_met_with(member).size} / #{members.size - 1}"
-            - never = @statistics.never_met_with(member)
-            .text-sm.text-lt-gray-60
-              = "#{t('.never_met_with')}: "
-              %span.qa-never-met-with= never.any? ? never.map { |other| other.decorate.short_name }.to_sentence : t('.none')
+    = render CardComponent.new(title: t('.costs'), additional_classes: 'qa-costs w-full') do
+      %table.w-full.text-left
+        %thead
+          %tr.border-b.border-solid.border-lt-gray-20
+            %th.py-1= TeamMember.model_name.human
+            %th.py-1.text-right= t('.sessions_played')
+            %th.py-1.text-right= t('.cost')
+        %tbody
+          - members.each do |member|
+            %tr.qa-cost-row.border-b.border-solid.border-lt-gray-20
+              %td.py-1= member.decorate.full_name
+              %td.py-1.text-right= @statistics.sessions_played(member)
+              %td.qa-member-cost.py-1.text-right= number_to_currency(@costs.cost(member), unit: 'CHF', format: '%u %n', delimiter: '’', separator: '.')
+        %tfoot
+          %tr.font-bold
+            %td.py-1= t('.total')
+            %td
+            %td.qa-cost-total.py-1.text-right= number_to_currency(@costs.total, unit: 'CHF', format: '%u %n', delimiter: '’', separator: '.')

@@ -7,6 +7,7 @@
     = f.input :starts_at, as: :datetime, html5: true, required: true, autofocus: true, input_html: { data: { training_time_target: 'startsAt', action: 'change->training-time#suggestEnd' } }
     = f.input :ends_at, as: :datetime, html5: true, required: true, input_html: { data: { training_time_target: 'endsAt' } }
     = f.input :participants, as: :integer, required: true, input_html: { min: 1 }
+    = f.input :price, as: :decimal, required: true, input_html: { min: 0, step: '0.01' }
     - if @training_session.new_record?
       .sm:col-span-2
         = f.input :repeat, collection: TrainingSession::REPEATS, include_blank: false, label_method: ->(repeat) { t("activerecord.attributes.training_session.repeats.#{repeat}") }

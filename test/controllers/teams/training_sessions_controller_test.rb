@@ -53,6 +53,16 @@ module Teams
       assert_equal [6], @season.training_sessions.pluck(:participants).uniq
     end
 
+    test '#create, a weekly repeat copies the price to every session' do
+      sign_in users(:carla)
+
+      post team_season_training_sessions_path(@team, @season),
+           params: { training_session: { starts_at: '2026-10-06T18:00', ends_at: '2026-10-06T19:30',
+                                         participants: 6, price: '12.50', repeat: 'weekly' } }
+
+      assert_equal 26, @season.training_sessions.where(price: 12.5).count
+    end
+
     test '#create, an invalid session creates nothing' do
       sign_in users(:carla)
 

@@ -34,7 +34,8 @@ module TrainingSessions
     def build(starts_at)
       duration = training_session.ends_at - training_session.starts_at
       training_session.season.training_sessions.new(starts_at:, ends_at: starts_at + duration,
-                                                    participants: training_session.participants)
+                                                    participants: training_session.participants,
+                                                    price: training_session.price)
     end
   end
 end

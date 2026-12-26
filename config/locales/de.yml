@@ -67,6 +67,7 @@ de:
         starts_at: Beginn
         ends_at: Ende
         participants: Teilnehmer
+        price: Preis (CHF)
         repeat: Wiederholung
         repeats:
           single: Einzeltermin
@@ -448,11 +449,10 @@ de:
         maximum: Am meisten Treffen eines Paars
         average: Durchschnitt pro Paar
         matrix: Wer spielt wie oft mit wem
-        members: Pro Mitglied
+        costs: Kosten pro Mitglied
         sessions_played: Trainings
-        met: Partner getroffen
-        never_met_with: Nie zusammen mit
-        none: –
+        cost: Kosten
+        total: Total
     optimization_runs:
       create:
         started: Die Berechnung wurde gestartet.

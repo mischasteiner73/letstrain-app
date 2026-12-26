@@ -12,6 +12,7 @@ class TrainingSession < ApplicationRecord
 
   validates :starts_at, :ends_at, presence: true
   validates :participants, presence: true, numericality: { only_integer: true, greater_than: 0, allow_nil: true }
+  validates :price, numericality: { greater_than_or_equal_to: 0, less_than: 100_000 }
   validates :repeat, inclusion: { in: REPEATS }
   validate :ends_at_after_starts_at
   validate :ends_at_within_a_day
